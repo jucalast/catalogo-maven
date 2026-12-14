@@ -361,8 +361,27 @@ footer .brand b{font-size:16px}
 .mx{min-height:170px}
 @media (max-height:640px){.sheet{height:calc(100dvh - 24px)}.sinfo{padding:18px 26px}.sinfo .badges{display:none}.sinfo h3{font-size:26px}.sinfo .dots{margin-top:8px}.sinfo .cname{margin-top:4px}.sinfo .opts{margin-top:8px}.sinfo .price strong{font-size:28px}.sinfo .price sup{font-size:14px}.sinfo .buy{margin-top:10px}.sinfo .mx{margin-top:12px;padding-top:10px;min-height:110px}}
 @media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
+  .band .track,.cband i{animation:none!important}
+  html{scroll-behavior:auto}
 }
+
+
+.fly{position:fixed;z-index:95;pointer-events:none}
+.fly img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55))}
+.bagbtn .n.pop{animation:npop .5s var(--ease)}
+@keyframes npop{0%{transform:scale(.4)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+.bagbtn.bump{animation:bagbump .55s var(--ease)}
+@keyframes bagbump{0%{transform:none}30%{transform:scale(1.1) rotate(-4deg)}60%{transform:scale(.97) rotate(2deg)}100%{transform:none}}
+.bagbtn.bump svg{animation:bagsvg .55s var(--ease)}
+@keyframes bagsvg{30%{transform:translateY(-3px)}}
+.qstack{position:relative;display:flex;align-items:center;flex:none;padding-left:4px;height:46px}
+.qstack img{width:42px;height:42px;border-radius:13px;border:2px solid #fff;background:var(--card2);object-fit:contain;padding:3px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transform:rotate(-7deg)}
+.qstack img+img{margin-left:-24px}
+.qstack img:nth-child(2){transform:rotate(6deg) translateY(-1px)}
+.qstack img:nth-child(3){transform:rotate(-3deg)}
+.qstack img.new{animation:qnew .5s var(--ease) both}
+@keyframes qnew{from{transform:translateY(-14px) scale(1.35) rotate(-16deg);opacity:0}}
+.qstack b{position:absolute;right:-8px;top:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--pink);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px;border:2px solid var(--violet);z-index:3}
 
 /* ---------- celular ---------- */
 button,a,input,[role=option]{touch-action:manipulation}
@@ -452,7 +471,7 @@ html:has(dialog[open]){overflow:hidden}
   .qbar .qn b{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:99px;background:var(--pink);font-size:11px;display:grid;place-items:center;padding:0 5px}
   .qbar .qt{flex:1;min-width:0;line-height:1.2}
   .qbar .qt b{display:block;font-size:15px;font-weight:600}
-  .qbar .qt small{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--gold);font-weight:500}
+  .qbar .qt small{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--gold);font-weight:500;white-space:nowrap;overflow:hidden}
   .qbar .qt small svg{width:11px;height:11px}
   .qbar .qv{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
   .qbar.bump{animation:bump .45s var(--ease)}
@@ -901,8 +920,13 @@ function addToBag(it, btn) {
   const line = {nome: it.nome, op: it.sel.op, co: it.sel.co, img: imgOf(it), pix: v ? v[0] : null, maq: v ? v[1] : null, cond: it.cond || 'novo', q: 1};
   const same = bag.find(b => b.nome === line.nome && b.op === line.op && b.co === line.co);
   if (same) same.q++; else bag.push(line);
-  save(); renderBag();
-  [$('#bagbtn'), $('#qbar')].forEach(bb => { bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump'); });
+  save();
+  const src = (btn && (btn.closest('.card') || btn.closest('.sheet')))?.querySelector('.stage img, .sstage img');
+  flyToBag(src, imgOf(it)).then(() => {
+    renderBag(true);
+    [$('#bagbtn'), $('#qbar')].forEach(bb => { bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump'); });
+    const nb = $('#bagn'); nb.classList.remove('pop'); void nb.offsetWidth; nb.classList.add('pop');
+  });
   if (btn && btn.classList.contains('add')) { btn.classList.add('ok'); btn.innerHTML = ICON.check; setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = ICON.plus; }, 1200); }
   toast(`${it.nome} adicionado${v ? '' : ' (sob consulta)'}`);
 }
@@ -937,13 +961,43 @@ function clubBox(tp) {
     <p class="cbtxt">${c.got && c.next ? `Brinde liberado: <b class="g">${esc(c.got.t)}</b>. ` : ''}${c.next ? `Faltam <b>${(c.next.pts - c.pts).toLocaleString('pt-BR')} pts</b> (R$ ${brl((c.next.pts - c.pts) * CLUB.real)} em compras) para <b>${esc(c.next.t)}</b>.` : `Você liberou o brinde máximo: <b class="g">${esc(c.got.t)}</b>.`} Mais <b class="g">R$ ${brl(c.cash)}</b> de cashback para a próxima compra.</p>
   </div>`;
 }
-function renderBag() {
+function flyToBag(from, src) {
+  if (!from) return Promise.resolve();
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mob = MQ.matches, qb = $('#qbar');
+  const r = from.getBoundingClientRect();
+  let tx, ty;
+  if (mob) {
+    const st = $('.qstack', qb);
+    if (!qb.hidden && st) { const t = st.getBoundingClientRect(); tx = t.right - 20; ty = t.top + t.height / 2; }
+    else { tx = 12 + 10 + 22; ty = innerHeight - 12 - 31; }
+  } else { const t = $('#bagbtn').getBoundingClientRect(); tx = t.left + 26; ty = t.top + t.height / 2; }
+  const size = Math.min(r.width, r.height, mob ? 150 : 230);
+  const sx = r.left + r.width / 2, sy = r.top + r.height / 2;
+  const wrap = document.createElement('div'); wrap.className = 'fly';
+  wrap.style.left = sx - size / 2 + 'px'; wrap.style.top = sy - size / 2 + 'px'; wrap.style.width = wrap.style.height = size + 'px';
+  const img = new Image(); img.src = src; img.alt = ''; wrap.appendChild(img);
+  (from.closest('dialog') || document.body).appendChild(wrap);
+  const dx = tx - sx, dy = ty - sy, lift = mob ? -110 : -150, end = 34 / size;
+  const D = calm ? 480 : 820;
+  from.animate([{transform: 'scale(1)'}, {transform: 'scale(.94)'}, {transform: 'scale(1)'}], {duration: 380, easing: 'ease-out'});
+  wrap.animate([{transform: 'translateX(0)'}, {transform: `translateX(${dx}px)`}], {duration: D, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards'});
+  if (calm) return img.animate([{transform: 'translateY(0) scale(1)', opacity: 1}, {transform: `translateY(${dy}px) scale(${end})`, opacity: .6}],
+    {duration: D, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'}).finished.then(() => wrap.remove(), () => wrap.remove());
+  return img.animate([
+    {transform: 'translateY(0) scale(1) rotate(0deg)', opacity: 1},
+    {transform: `translateY(${Math.min(0, dy) * .35 + lift}px) scale(.62) rotate(-10deg)`, opacity: 1, offset: .45},
+    {transform: `translateY(${dy}px) scale(${end}) rotate(-18deg)`, opacity: .85}
+  ], {duration: D, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'forwards'}).finished.then(() => wrap.remove(), () => wrap.remove());
+}
+function renderBag(fresh) {
   const n = bag.reduce((s, b) => s + b.q, 0);
   $('#bagn').textContent = n; $('#bagn').dataset.z = n ? '1' : '0';
   {
     const tp0 = bag.reduce((s, b) => s + (b.pix || 0) * b.q, 0), qb = $('#qbar');
     qb.hidden = !n;
-    if (n) qb.innerHTML = `<span class="qn">${ICON.bag}<b>${n}</b></span><span class="qt"><b>Ver orçamento</b><small>${ICON.star}${ptsOf(tp0).toLocaleString('pt-BR')} pts no Maven Club</small></span><span class="qv">${tp0 ? 'R$ ' + brl(tp0) : 'Sob consulta'}</span>`;
+    const last = bag.slice(-3);
+    if (n) qb.innerHTML = `<span class="qstack" style="--k:${last.length}">${last.map((b, i) => `<img src="${esc(b.img)}" alt="" class="${fresh && i === last.length - 1 ? 'new' : ''}" style="--i:${i}">`).join('')}<b>${n}</b></span><span class="qt"><b>Ver orçamento</b><small>${ICON.star}${ptsOf(tp0).toLocaleString('pt-BR')} pts no Club</small></span><span class="qv">${tp0 ? 'R$ ' + brl(tp0) : 'Sob consulta'}</span>`;
   }
   const dl = $('#dl'), df = $('#df');
   if (!bag.length) {
