@@ -374,14 +374,14 @@ footer .brand b{font-size:16px}
 @keyframes bagbump{0%{transform:none}30%{transform:scale(1.1) rotate(-4deg)}60%{transform:scale(.97) rotate(2deg)}100%{transform:none}}
 .bagbtn.bump svg{animation:bagsvg .55s var(--ease)}
 @keyframes bagsvg{30%{transform:translateY(-3px)}}
-.qstack{position:relative;display:flex;align-items:center;flex:none;padding-left:4px;height:46px}
-.qstack img{width:42px;height:42px;border-radius:13px;border:2px solid #fff;background:var(--card2);object-fit:contain;padding:3px;box-shadow:0 6px 14px -6px rgba(0,0,0,.6);transform:rotate(-7deg)}
-.qstack img+img{margin-left:-24px}
+.qstack{position:relative;display:flex;align-items:center;flex:none;padding-left:2px;height:50px}
+.qstack img{width:50px;height:50px;object-fit:contain;transform:rotate(-7deg);filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.55))}
+.qstack img+img{margin-left:-30px}
 .qstack img:nth-child(2){transform:rotate(6deg) translateY(-1px)}
 .qstack img:nth-child(3){transform:rotate(-3deg)}
 .qstack img.new{animation:qnew .5s var(--ease) both}
 @keyframes qnew{from{transform:translateY(-14px) scale(1.35) rotate(-16deg);opacity:0}}
-.qstack b{position:absolute;right:-8px;top:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--pink);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px;border:2px solid var(--violet);z-index:3}
+.qstack b{position:absolute;right:-8px;top:-4px;min-width:20px;height:20px;border-radius:99px;background:var(--pink);color:#fff;font-size:11px;font-weight:600;display:grid;place-items:center;padding:0 5px;border:2px solid #1d1d1d;z-index:3}
 
 /* ---------- celular ---------- */
 button,a,input,[role=option]{touch-action:manipulation}
@@ -464,7 +464,7 @@ html:has(dialog[open]){overflow:hidden}
   .selmenu.as.on{transform:none}
   .selmenu.as::before{content:attr(aria-label);display:block;padding:8px 14px 10px;font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
   .selmenu.as [role=option]{padding:15px 14px;font-size:16px;border-radius:16px}
-  .qbar{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:62px;border:0;border-radius:22px;background:var(--violet);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px 0 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;text-align:left;transition:transform .4s var(--ease),opacity .3s}
+  .qbar{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:62px;border:1px solid var(--line2);border-radius:22px;background:color-mix(in srgb,#1d1d1d 82%,transparent);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);color:var(--ink);display:flex;align-items:center;gap:12px;padding:0 16px 0 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;text-align:left;transition:transform .4s var(--ease),opacity .3s}
   .qbar[hidden]{display:flex;transform:translateY(120%);opacity:0;pointer-events:none}
   .qbar .qn{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;position:relative}
   .qbar .qn svg{width:20px;height:20px}
