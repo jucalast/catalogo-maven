@@ -391,7 +391,9 @@ footer .brand b{font-size:16px}
 .acct .gi{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .acct .gi svg{width:17px;height:17px}
 .acct .av{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--gold);color:#1a1300;display:grid;place-items:center;font-weight:700;font-size:13px}
-.acct.in{padding:0 6px}
+.acct.in{padding:0;border:0;background:none;width:42px;justify-content:center}
+.acct.in .av{width:38px;height:38px;font-size:15px}
+.acct.in:hover{border:0;filter:brightness(1.1)}
 .acct.in .t{display:none}
 .fav{position:absolute;z-index:2;right:20px;top:20px;width:38px;height:38px;border-radius:50%;border:0;background:rgba(18,18,18,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;transition:transform .2s var(--ease),background .2s}
 .fav svg{width:19px;height:19px;transition:transform .3s var(--ease)}
@@ -410,18 +412,47 @@ footer .brand b{font-size:16px}
 .perks li b svg{width:17px;height:17px}
 .gbtn{height:54px;border-radius:18px;border:0;background:#fff;color:#1f1f1f;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:12px;transition:transform .15s var(--ease)}
 .gbtn:active{transform:scale(.98)}
-.nudge{display:grid;gap:10px;padding:16px;border-radius:20px;border:3px solid var(--gold);background:var(--card);text-align:left}
-.nudge .nh{display:flex;gap:12px;align-items:center}
-.nudge .nh .cbi{flex:none;width:34px;height:34px;border-radius:10px;background:var(--gold);color:#1a1300;display:grid;place-items:center}
-.nudge .nh .cbi svg{width:18px;height:18px}
-.nudge .nh b{font-size:15px;line-height:1.3}
-.nudge small{color:var(--muted);font-size:13px}
-.nudge small b{color:var(--gold)}
-.nudge .gbtn{height:50px}
-.nudge .skip{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;padding:6px;cursor:pointer}
+.nudge{display:grid;gap:10px;text-align:center;padding-top:4px}
+.nudge>b{font-size:15px;font-weight:600;line-height:1.35}
+.nudge>b em{font-style:normal;color:var(--gold)}
+.nudge .gbtn{height:52px}
+.nudge .skip{background:none;border:0;color:var(--soft);font-size:13.5px;padding:6px;cursor:pointer}
+.nudge .skip:hover{color:#fff}
 .gbtn svg{width:20px;height:20px}
 .anote{margin:0;color:var(--mute);font-size:12px;text-align:center}
-.me{display:flex;align-items:center;gap:12px}
+.me{display:flex;align-items:center;gap:14px;padding:4px 0 2px}
+.me>div{flex:1;min-width:0}
+.me .aout2{flex:none;height:34px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--soft);font-size:12.5px;font-weight:500;padding:0 12px;transition:border-color .2s,color .2s}
+.me .aout2:hover{border-color:var(--soft);color:var(--ink,#fff)}
+.apts .bar{height:6px;border-radius:9px;background:rgba(255,189,89,.18);margin-top:10px;overflow:hidden}
+.apts .bar i{display:block;height:100%;border-radius:9px;background:var(--gold)}
+.apts .nx{display:block;margin-top:6px;color:var(--soft);font-size:12px}
+.apts .nx b{display:inline;font-size:12px;color:var(--gold);letter-spacing:0}
+.apts>div{flex:1;min-width:0}
+.ah{display:flex;align-items:center;gap:8px}
+.ah em{font-style:normal;min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--soft);font-size:11.5px;letter-spacing:0;display:inline-grid;place-items:center}
+.flist{display:grid;gap:10px}
+.fi{display:flex;align-items:center;gap:12px;padding:10px;border-radius:20px;background:var(--card);border:1px solid var(--line);cursor:pointer;transition:border-color .2s}
+.fi:hover{border-color:var(--line2)}
+.fimg{width:72px;height:72px;flex:none;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--c,#888) 35%,transparent),transparent 70%),#1b1b1b}
+.fimg img{width:60px;height:60px;object-fit:contain}
+.ftx{flex:1;min-width:0}
+.ftx b{display:block;font-size:14.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ftx small{display:block;color:var(--soft);font-size:12px;margin-top:1px}
+.ftx .fp{margin-top:6px;font-size:13px;color:var(--soft)}
+.ftx .fp strong{color:#fff;font-size:15px;font-weight:600}
+.fact{display:flex;flex-direction:column;gap:6px;flex:none}
+.fact button{width:38px;height:38px;border-radius:12px;border:0;display:grid;place-items:center;transition:transform .15s var(--ease)}
+.fact button:active{transform:scale(.9)}
+.fact svg{width:18px;height:18px}
+.fact .fadd{background:var(--lime);color:#111}
+.fact .frm{background:#fff;color:var(--pink)}
+.fact .frm svg{fill:currentColor}
+.fempty{display:grid;justify-items:center;gap:8px;text-align:center;padding:22px 16px;border-radius:20px;border:1px dashed var(--line2)}
+.fempty span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.06);color:var(--pink)}
+.fempty span svg{width:22px;height:22px}
+.fempty b{font-size:14px;font-weight:600}
+.fempty small{color:var(--soft);font-size:12.5px;max-width:260px}
 .me .av{width:52px;height:52px;border-radius:50%;object-fit:cover;background:var(--gold);color:#1a1300;display:grid;place-items:center;font-weight:700;font-size:20px;flex:none}
 .me b{display:block;font-size:17px;font-weight:600}
 .me small{display:block;color:var(--soft);font-size:13px;word-break:break-all}
@@ -1030,7 +1061,7 @@ function clubBox(tp) {
   return `<div class="clubbox">
     <div class="cbh"><span class="cbi">${ICON.star}</span><div><b>Maven Club</b><small>Este orçamento gera</small></div><strong>${c.pts.toLocaleString('pt-BR')}<small>pts</small></strong></div>
     <div class="cbbar" role="progressbar" aria-label="Progresso de brindes" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(c.pts, max)}"><i style="width:${Math.min(c.pts / max, 1) * 100}%"></i>${CLUB.metas.map(m => `<span class="ms${c.pts >= m.pts ? ' on' : ''}" style="left:${m.pts / max * 100}%" title="${esc(m.t)}: ${m.pts} pts">${ICON.gift}</span>`).join('')}</div>
-    <p class="cbtxt">${c.got && c.next ? `Brinde liberado: <b class="g">${esc(c.got.t)}</b>. ` : ''}${c.next ? `Faltam <b>${(c.next.pts - c.pts).toLocaleString('pt-BR')} pts</b> (R$ ${brl((c.next.pts - c.pts) * CLUB.real)} em compras) para <b>${esc(c.next.t)}</b>.` : `Você liberou o brinde máximo: <b class="g">${esc(c.got.t)}</b>.`} Mais <b class="g">R$ ${brl(c.cash)}</b> de cashback para a próxima compra.</p>
+    <p class="cbtxt">${c.got ? `Brinde: <b class="g">${esc(c.got.t)}</b>` : `<b class="g">R$ ${brl(c.cash)}</b> de cashback`}${c.next ? ` · faltam ${(c.next.pts - c.pts).toLocaleString('pt-BR')} pts para o próximo` : ''}</p>
   </div>`;
 }
 function flyToBag(from, src) {
@@ -1122,10 +1153,9 @@ drawer.addEventListener('click', async e => {
 function nudge() {
   const tp = bag.reduce((s, b) => s + (b.pix || 0) * b.q, 0), pts = ptsOf(tp), bt = drawer.querySelector('.dbtns');
   if (!bt) return;
-  bt.outerHTML = `<div class="nudge"><div class="nh"><span class="cbi">${ICON.star}</span><b>Faça login para acumular pontos e não perder o seu carrinho</b></div>
-    ${pts ? `<small>Este orçamento vale <b>+${pts.toLocaleString('pt-BR')} pts</b> (R$ ${brl(pts * CLUB.valor)} de cashback) no Maven Club.</small>` : ''}
+  bt.outerHTML = `<div class="nudge"><b>${pts ? `Entre para guardar seus <em>+${pts.toLocaleString('pt-BR')} pts</em> e o carrinho` : 'Entre para não perder o seu carrinho'}</b>
     <button class="gbtn" type="button" data-login>${ICON.google}Entrar com Google</button>
-    <button class="skip" type="button" data-skip>Continuar sem entrar e copiar</button></div>`;
+    <button class="skip" type="button" data-skip>Agora não, só copiar</button></div>`;
 }
 async function copyQuote() {
   {
@@ -1271,13 +1301,28 @@ function renderAcct() {
   }
   const m = meta(u), favs = ITEMS.filter(it => FAV.has(favKey(it)));
   const dt = d => new Date(d).toLocaleDateString('pt-BR', {day: '2-digit', month: 'short'});
-  el.innerHTML = `<div class="me">${avatar(u, 'av')}<div><b>${esc(m.nome)}</b><small>${esc(m.email)}</small></div></div>
-    <div class="apts"><span class="cbi">${ICON.star}</span><div><b>${AUTH.saldo.toLocaleString('pt-BR')} pts</b><small>Maven Club · R$ ${brl(AUTH.saldo * CLUB.valor)} de cashback para usar</small></div></div>
-    <p class="ah">Favoritos</p>
-    ${favs.length ? `<div class="afavs">${favs.map(it => `<button type="button" data-ofav="${ITEMS.indexOf(it)}"><img src="${esc(imgOf(it))}" alt="">${esc(it.nome)}</button>`).join('')}</div>` : '<p class="aempty">Toque no coração de um produto para guardar aqui.</p>'}
-    <p class="ah">Orçamentos enviados</p>
-    ${AUTH.quotes.length ? `<div class="aq">${AUTH.quotes.map((q, i) => `<div><span><b>R$ ${brl(+q.total_pix || 0)} · ${dt(q.criado_em)}</b><small>${esc((q.itens || []).map(b => (b.q > 1 ? b.q + 'x ' : '') + b.nome).join(', '))}</small></span><button type="button" data-reuse="${i}">Usar de novo</button></div>`).join('')}</div>` : '<p class="aempty">Quando você copiar um orçamento para o WhatsApp, ele fica salvo aqui.</p>'}
-    <button class="aout" type="button" data-logout>Sair da conta</button>`;
+  const fav = it => {
+    const i = ITEMS.indexOf(it), c = it.cat.nome + (it.cond === 'cpo' ? ' · CPO' : '');
+    return `<div class="fi" data-ofav="${i}" style="--c:${hexOf(it)}"><span class="fimg"><img src="${esc(imgOf(it))}" alt="" loading="lazy"></span>
+      <span class="ftx"><b>${esc(it.nome)}</b><small>${esc(c)}</small>
+      <span class="fp">${it.min != null ? `a partir de <strong>R$ ${brl(it.min)}</strong> no PIX` : 'Valor sob consulta'}</span></span>
+      <span class="fact">${it.min != null ? `<button type="button" class="fadd" data-fadd="${i}" aria-label="Adicionar ${esc(it.nome)} ao orçamento">${ICON.plus}</button>` : ''}<button type="button" class="frm" data-frm="${i}" aria-label="Tirar ${esc(it.nome)} dos favoritos">${ICON.heart}</button></span></div>`;
+  };
+  el.innerHTML = `<div class="me">${avatar(u, 'av')}<div><b>${esc(m.nome)}</b><small>${esc(m.email)}</small></div><button class="aout2" type="button" data-logout>Sair</button></div>
+    <div class="apts"><span class="cbi">${ICON.star}</span><div><b>${AUTH.saldo.toLocaleString('pt-BR')} pts</b><small>Maven Club · R$ ${brl(AUTH.saldo * CLUB.valor)} de cashback para usar</small>
+      <span class="nx">${AUTH.saldo ? 'Use como desconto na próxima compra. É só avisar no WhatsApp.' : `Cada R$ ${CLUB.real} em compras vira 1 ponto. Os pontos aparecem aqui depois da compra.`}</span></div></div>
+    <p class="ah">Favoritos${favs.length ? `<em>${favs.length}</em>` : ''}</p>
+    ${favs.length ? `<div class="flist">${favs.map(fav).join('')}</div>` : `<div class="fempty"><span>${ICON.heart}</span><b>Nenhum favorito ainda</b><small>Toque no coração de um produto para guardar aqui e decidir com calma.</small></div>`}
+    <p class="ah">Orçamentos enviados${AUTH.quotes.length ? `<em>${AUTH.quotes.length}</em>` : ''}</p>
+    ${AUTH.quotes.length ? `<div class="aq">${AUTH.quotes.map((q, i) => `<div><span><b>R$ ${brl(+q.total_pix || 0)} · ${dt(q.criado_em)}</b><small>${esc((q.itens || []).map(b => (b.q > 1 ? b.q + 'x ' : '') + b.nome).join(', '))}</small></span><button type="button" data-reuse="${i}">Usar de novo</button></div>`).join('')}</div>` : '<p class="aempty">Quando você copiar um orçamento para o WhatsApp, ele fica salvo aqui.</p>'}`;
+}
+function quickAdd(it) {
+  const v = it.key(it.sel.op, it.sel.co);
+  const line = {nome: it.nome, op: it.sel.op, co: it.sel.co, img: imgOf(it), pix: v ? v[0] : null, maq: v ? v[1] : null, cond: it.cond || 'novo', q: 1};
+  const same = bag.find(b => b.nome === line.nome && b.op === line.op && b.co === line.co);
+  if (same) same.q++; else bag.push(line);
+  save(); renderBag(true);
+  toast(`${it.nome}${it.sel.op ? ' ' + it.sel.op : ''} no orçamento`);
 }
 async function login() {
   if (!AUTH.sb) return;
@@ -1296,6 +1341,10 @@ acctdlg.addEventListener('click', async e => {
     renderBag(); paintFavs(); await setUser(null); renderAcct(); toast('Você saiu da conta.');
     return;
   }
+  const fa = e.target.closest('[data-fadd]');
+  if (fa) { quickAdd(ITEMS[+fa.dataset.fadd]); return; }
+  const fr = e.target.closest('[data-frm]');
+  if (fr) { toggleFav(ITEMS[+fr.dataset.frm]); return; }
   const of = e.target.closest('[data-ofav]');
   if (of) { acctdlg.close(); openSheet(ITEMS[+of.dataset.ofav]); return; }
   const ru = e.target.closest('[data-reuse]');
