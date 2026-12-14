@@ -146,11 +146,16 @@ section.cat{padding:clamp(40px,6vw,72px) 0 0}
 .opts button:hover{border-color:var(--soft)}
 .opts button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .opts button.na{color:var(--mute);border-style:dashed}
-.price{margin-top:auto;padding-top:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.price .lbl{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;color:#111;background:var(--lime);border-radius:6px;padding:1px 6px;margin-bottom:4px}
+.price{margin-top:auto;padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:'tags add' 'amt add' 'inst inst';column-gap:10px;align-items:center}
+.price .tags{grid-area:tags;display:flex;align-items:center;gap:5px;margin-bottom:6px}
+.price .amt{grid-area:amt}
+.price .inst{grid-area:auto;grid-column:1/-1}
+.price .add{grid-area:add;align-self:center;justify-self:end}
+.price .tags>span{height:20px;display:inline-flex;align-items:center;gap:3px;border-radius:6px;padding:0 7px;font-size:11px;font-weight:600;letter-spacing:.03em;line-height:1;margin:0}
+.price .lbl{color:#111;background:var(--lime)}
 .price strong{display:block;font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
 .price strong sup{font-size:.5em;font-weight:500;vertical-align:.75em;margin-left:1px}
-.price small{display:block;color:var(--soft);font-size:12.5px;margin-top:3px}
+.price small{display:block;color:var(--soft);font-size:12.5px;margin-top:5px}
 .price small b{color:var(--ink);font-weight:500}
 .price .na{font-size:18px;font-weight:500;color:var(--soft)}
 .add{flex:none;width:48px;height:48px;border-radius:16px;border:0;background:var(--violet);color:#fff;display:grid;place-items:center;transition:transform .15s var(--ease),background .2s}
@@ -224,55 +229,69 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .selmenu [aria-selected=true] .ok{opacity:1;transform:none}
 
 /* ---------- Maven Club ---------- */
-.pts{display:inline-flex;align-items:center;gap:3px;margin-left:5px;vertical-align:top;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:6px;padding:1px 6px}
+.pts{color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent)}
 .pts svg{width:10px;height:10px}
 .ptsl{color:var(--gold)!important}
 .ptsl b{color:var(--gold)!important}
 .tabs a.gold{color:var(--gold);display:flex;gap:6px}
 .tabs a.gold svg{width:13px;height:13px}
 .tabs a.gold.on{background:var(--gold);color:#1a1300}
-.clubbox{border-radius:20px;padding:14px 14px 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);display:grid;gap:10px}
+.clubbox{border-radius:20px;padding:14px 14px 12px;background:var(--card);border:3px solid var(--gold);display:grid;gap:10px}
 .cbh{display:flex;align-items:center;gap:10px}
-.cbh .cbi{width:34px;height:34px;border-radius:11px;background:var(--gold);color:#1a1300;display:grid;place-items:center;flex:none}
+.cbh .cbi{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#1a1300;display:grid;place-items:center;flex:none}
 .cbh .cbi svg{width:18px;height:18px}
 .cbh b{display:block;font-size:14px;font-weight:600}
 .cbh small{display:block;font-size:12px;color:var(--soft)}
 .cbh strong{margin-left:auto;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .cbh strong small{display:inline;font-size:12px;color:var(--gold);font-weight:500;margin-left:3px}
-.cbbar{position:relative;height:8px;border-radius:99px;background:var(--card2);margin:6px 4px 4px}
-.cbbar>i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#ffa62b,var(--gold));box-shadow:0 0 14px color-mix(in srgb,var(--gold) 55%,transparent);transition:width .6s var(--ease)}
-.cbbar .ms{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--bg2);border:2px solid var(--line2);display:grid;place-items:center;color:var(--mute);transition:background .3s,border-color .3s,color .3s,transform .3s var(--ease)}
-.cbbar .ms svg{width:11px;height:11px}
-.cbbar .ms.on{background:var(--gold);border-color:var(--gold);color:#1a1300;transform:scale(1.08)}
+.cbbar{position:relative;height:8px;border-radius:99px;background:var(--card2);margin:8px 10px 6px}
+.cbbar>i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:var(--gold);transition:width .6s var(--ease)}
+.cbbar .ms{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--card);border:2px dashed var(--mute);display:grid;place-items:center;color:var(--mute);transition:background .3s,border-color .3s,color .3s}
+.cbbar .ms svg{width:12px;height:12px}
+.cbbar .ms.on{background:var(--gold);border:2px solid #1a1300;color:#1a1300}
 .cbtxt{margin:0;font-size:12.5px;color:var(--soft);line-height:1.45}
 .cbtxt b{color:var(--ink);font-weight:600}
 .cbtxt .g{color:var(--gold)}
 .club{margin-top:clamp(56px,8vw,96px);scroll-margin-top:calc(var(--hdr) + 72px)}
-.clubin{position:relative;overflow:hidden;border-radius:36px;padding:clamp(26px,4vw,52px);background:#1a1712;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.clubin::before{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 30%,transparent),transparent 65%);pointer-events:none}
-.clubin>*{position:relative}
-.ceb{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#1a1300;background:var(--gold);border-radius:999px;padding:6px 12px}
+.clubin{border-radius:32px;background:var(--card);border:3px solid var(--gold);overflow:hidden}
+.cband{height:46px;background:var(--gold);overflow:hidden;contain:paint}
+.cband i{display:block;height:100%;width:calc(100% + 432px);background:#1a1300;-webkit-mask:url(img/zig.png) 0 50%/432px 34px repeat-x;mask:url(img/zig.png) 0 50%/432px 34px repeat-x;animation:cslide 22s linear infinite;will-change:transform}
+@keyframes cslide{to{transform:translateX(-432px)}}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(26px,4vw,52px)}
+.ceb{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .ceb svg{width:14px;height:14px}
-.club h2{margin:16px 0 10px;font-size:clamp(34px,5vw,58px);font-weight:500;letter-spacing:-.03em;line-height:1}
-.club h2 span{color:var(--gold)}
-.club .cl>p{margin:0;color:var(--soft);font-size:16px;max-width:44ch}
-.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
-.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;align-items:center;font-weight:500}
-.steps li b{grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);color:var(--gold);display:grid;place-items:center;font-size:14px}
+.club h2{margin:14px 0 12px;font-size:clamp(36px,5vw,60px);font-weight:600;letter-spacing:-.035em;line-height:.98}
+.club h2 span{display:inline-block;background:var(--gold);color:#1a1300;border-radius:.3em;padding:0 .18em .05em;transform:rotate(-2deg);margin-top:.08em}
+.club .cl>p{margin:0;color:var(--soft);font-size:16px;max-width:42ch}
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:14px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:1px 14px;align-items:center;font-weight:500}
+.steps li b{grid-row:span 2;width:36px;height:36px;border-radius:12px;background:var(--gold);color:#1a1300;display:grid;place-items:center;font-size:15px;font-weight:700}
 .steps li small{color:var(--soft);font-size:13px;font-weight:400}
-.tiers{display:grid;gap:10px}
-.tier{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .3s var(--ease),border-color .3s}
-.tier:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
-.tier .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
-.tier .ti svg{width:22px;height:22px}
-.tier b{display:block;font-weight:600}
-.tier small{display:block;color:var(--soft);font-size:13px}
-.tier .tp{font-size:13px;font-weight:600;color:#1a1300;background:var(--gold);border-radius:999px;padding:5px 10px;white-space:nowrap}
-.tier.top{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 22%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
-.fine{grid-column:1/-1;margin:0;color:var(--mute);font-size:12.5px}
+.ccard{position:relative;background:var(--gold);color:#1a1300;border-radius:26px;padding:22px 22px 8px;box-shadow:10px 10px 0 #000;transform:rotate(1.2deg);border:3px solid #1a1300}
+.cch{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:2px dashed rgba(26,19,0,.35)}
+.cch .ccm{width:46px;height:24px;background:#1a1300;-webkit-mask:url(img/m.png) center/contain no-repeat;mask:url(img/m.png) center/contain no-repeat;flex:none}
+.cch b{display:block;font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.cch small{display:block;font-size:12px;font-weight:500;opacity:.7}
+.cch .cct{margin-left:auto;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:2px solid #1a1300;border-radius:8px;padding:3px 8px}
+.stamps{list-style:none;margin:0;padding:20px 0 18px;display:flex;justify-content:space-between;position:relative;border-bottom:2px dashed rgba(26,19,0,.35)}
+.stamps::before{content:"";position:absolute;left:30px;right:30px;top:47px;border-top:3px dotted #1a1300;opacity:.5}
+.stamps li{position:relative;display:grid;justify-items:center;gap:6px;width:76px;text-align:center}
+.stamps .st{width:56px;height:56px;border-radius:50%;border:3px solid #1a1300;background:var(--gold);display:grid;place-items:center;transform:rotate(-8deg)}
+.stamps li:nth-child(2) .st{transform:rotate(6deg)}
+.stamps li:last-child .st{background:#1a1300;color:var(--gold)}
+.stamps .st svg{width:26px;height:26px}
+.stamps b{font-size:13px;font-weight:700}
+.clist{list-style:none;margin:0;padding:6px 0}
+.clist li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:baseline;padding:10px 0}
+.clist li+li{border-top:1px solid rgba(26,19,0,.18)}
+.clist li>span{font-size:13px;font-weight:700;white-space:nowrap}
+.cch b,.cch .cct{white-space:nowrap}
+.clist b{display:block;font-size:15px;font-weight:600;line-height:1.25}
+.clist small{display:block;font-size:12.5px;opacity:.72}
+.fine{margin:0;padding:0 clamp(26px,4vw,52px) clamp(22px,3vw,34px);color:var(--mute);font-size:12.5px}
 .confetti{position:fixed;z-index:90;pointer-events:none;left:0;top:0;width:0;height:0}
 .confetti i{position:absolute;width:8px;height:12px;border-radius:2px}
-@media (max-width:900px){.clubin{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.ccard{transform:none;box-shadow:6px 6px 0 #000;margin-right:6px}}
 @media (max-width:1240px){.tabs a{padding:8px 10px;font-size:13.5px}.hdr .wrap{gap:10px}}
 @media (max-width:1120px) and (min-width:641px){.bagbtn .t{display:none}.bagbtn{padding:0 12px}}
 .toast{max-width:calc(100vw - 32px);text-align:center}
@@ -350,7 +369,7 @@ button,a,input,[role=option]{touch-action:manipulation}
 html:has(dialog[open]){overflow:hidden}
 .card .body h3,.card .sub{cursor:pointer}
 .qbar{display:none}
-@media (hover:none){.card:hover{border-color:var(--line);box-shadow:none}.card:hover .stage img{transform:none}.dots button:hover{transform:none}.tier:hover{transform:none}}
+@media (hover:none){.card:hover{border-color:var(--line);box-shadow:none}.card:hover .stage img{transform:none}.dots button:hover{transform:none}}
 @media (max-width:640px){
   .hdr,.bar{transition:transform .35s var(--ease)}
   html.hide-ui .hdr{transform:translateY(-100%)}
@@ -395,16 +414,15 @@ html:has(dialog[open]){overflow:hidden}
   .card .dots button[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ink)}
   .card .dots button::after{inset:-6px}
   .card .cname,.card .opts{display:none}
-  .card .price{position:relative;padding-top:12px;display:block}
-  .card .price .lbl,.card .pts{font-size:10px}
-  .card .pts{margin-left:3px}
-  .card .price strong{font-size:18.5px;margin-top:1px}
+  .card .price{padding-top:12px;column-gap:6px}
+  .card .price .tags{gap:4px;margin-bottom:4px}
+  .card .price .tags>span{height:18px;font-size:10px;padding:0 5px}
+  .card .price .pts svg{width:9px;height:9px}
+  .card .price strong{font-size:18px}
+  .card .add{width:34px;height:34px;border-radius:11px}
   .card .price small{font-size:11px;line-height:1.35}
   .card .price .na{font-size:15px}
-  .card .add{position:absolute;right:0;top:8px;width:36px;height:36px;border-radius:12px}
   .card .add svg{width:18px;height:18px}
-  .card .price>div{padding-right:0}
-  .card .price .lbl{margin-bottom:3px}
   .sheet::before,.drawer::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.35);z-index:4}
   .sheet .close{top:16px;right:12px;width:38px;height:38px;background:rgba(18,18,18,.6)}
   .sstage{height:32dvh;padding:22px 0 10px}
@@ -440,13 +458,18 @@ html:has(dialog[open]){overflow:hidden}
   .qbar.bump{animation:bump .45s var(--ease)}
   html:has(.qbar:not([hidden])) footer .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   html:has(.qbar:not([hidden])) .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
-  .clubin{border-radius:28px}
-  .club h2{font-size:38px}
-  .tier{padding:14px;gap:12px;border-radius:20px}
-  .tier .ti{width:40px;height:40px}
-  .tier b{font-size:15px;line-height:1.3}
-  .tier small{font-size:12px}
-  .tier .tp{font-size:12px;padding:4px 9px}
+  .club h2{font-size:40px}
+  .clubin{border-radius:26px}
+  .ccard{padding:18px 16px 6px;border-radius:22px}
+  .stamps li{width:64px}
+  .stamps .st{width:50px;height:50px}
+  .stamps::before{top:44px}
+  .clist li{grid-template-columns:70px minmax(0,1fr);gap:8px}
+  .clist li>span{font-size:12px}
+  .cch{gap:10px}
+  .cch .ccm{width:38px;height:20px}
+  .cch b{font-size:16px}
+  .cch .cct{font-size:9.5px;padding:3px 6px}
 }
 </style>
 </head>
@@ -641,8 +664,8 @@ function paint(it, root, full) {
   }).join('');
   opts.hidden = !ops.length;
   price.innerHTML = v
-    ? `<div><span class="lbl">PIX</span><span class="pts" title="Pontos Maven Club">${ICON.star}+${ptsOf(v[0]).toLocaleString('pt-BR')} pts</span><strong>${big(v[0])}</strong><small>ou <b>10x de R$ ${brl(v[1] / 10)}</b> sem juros</small>${full ? `<small class="ptsl">Volta <b>R$ ${brl(ptsOf(v[0]) * CLUB.valor)}</b> de cashback no Maven Club</small>` : ''}</div>`
-    : `<div><span class="na">Sob consulta</span><small>${any ? 'Esta combinação não está na lista de hoje' : 'Consulte disponibilidade e valor'}</small></div>`;
+    ? `<div class="tags"><span class="lbl">PIX</span><span class="pts" title="Pontos Maven Club">${ICON.star}+${ptsOf(v[0]).toLocaleString('pt-BR')} pts</span></div><strong class="amt">${big(v[0])}</strong><small class="inst">ou <b>10x de R$ ${brl(v[1] / 10)}</b> sem juros</small>${full ? `<small class="inst ptsl">Volta <b>R$ ${brl(ptsOf(v[0]) * CLUB.valor)}</b> de cashback no Maven Club</small>` : ''}`
+    : `<span class="na amt">Sob consulta</span><small class="inst">${any ? 'Esta combinação não está na lista de hoje' : 'Consulte disponibilidade e valor'}</small>`;
   if (!full) price.insertAdjacentHTML('beforeend', `<button class="add" type="button" data-add aria-label="Adicionar ${esc(it.nome)} ao orçamento">${ICON.plus}</button>`);
   const stage = $('.stage, .sstage', root); stage.style.setProperty('--c', hexOf(it));
   const img = $('img', stage), src = imgOf(it);
@@ -797,17 +820,24 @@ niceSelect($('#sort'), {dest: ICON.spark, asc: ICON.up, desc: ICON.down});
 {
   const max = CLUB.metas[CLUB.metas.length - 1];
   $('#club').innerHTML = `<div class="clubin">
-    <div class="cl">
-      <span class="ceb">${ICON.star}Maven Club</span>
-      <h2 id="clubt">Comprou, <span>ganhou.</span></h2>
-      <p>Cada R$ ${CLUB.real} no PIX vira 1 ponto. Os pontos voltam como cashback na sua próxima compra, e conforme o tamanho do pedido você ainda leva brinde.</p>
-      <ol class="steps">
-        <li><b>1</b>Monte seu orçamento<small>Os pontos aparecem em cada produto, em dourado</small></li>
-        <li><b>2</b>Feche pelo WhatsApp<small>Os pontos do pedido entram na sua conta Maven</small></li>
-        <li><b>3</b>Use na próxima compra<small>1 ponto = R$ ${brl(CLUB.valor)} de desconto</small></li>
-      </ol>
+    <div class="cband" aria-hidden="true"><i></i></div>
+    <div class="cgrid">
+      <div class="cl">
+        <span class="ceb">${ICON.star}Maven Club</span>
+        <h2 id="clubt">Comprou,<br><span>ganhou.</span></h2>
+        <p>Cada R$ ${CLUB.real} no PIX vira 1 ponto. Os pontos voltam como cashback na sua próxima compra, e conforme o tamanho do pedido você ainda leva brinde.</p>
+        <ol class="steps">
+          <li><b>1</b>Monte seu orçamento<small>Os pontos aparecem em cada produto, em dourado</small></li>
+          <li><b>2</b>Feche pelo WhatsApp<small>Os pontos do pedido entram na sua conta Maven</small></li>
+          <li><b>3</b>Use na próxima compra<small>1 ponto = R$ ${brl(CLUB.valor)} de desconto</small></li>
+        </ol>
+      </div>
+      <div class="ccard" role="group" aria-label="Brindes por pedido">
+        <div class="cch"><span class="ccm" aria-hidden="true"></span><div><b>Maven Club</b><small>Cartão de brindes</small></div><span class="cct">Por pedido</span></div>
+        <ol class="stamps">${CLUB.metas.map(m => `<li><span class="st">${ICON.gift}</span><b>${m.pts.toLocaleString('pt-BR')} pts</b></li>`).join('')}</ol>
+        <ul class="clist">${CLUB.metas.map(m => `<li><span>R$ ${(m.pts * CLUB.real / 1000).toLocaleString('pt-BR')} mil+</span><div><b>${esc(m.t)}</b><small>${esc(m.d)}</small></div></li>`).join('')}</ul>
+      </div>
     </div>
-    <div class="tiers">${CLUB.metas.map(m => `<div class="tier${m === max ? ' top' : ''}"><span class="ti">${ICON.gift}</span><div><b>${esc(m.t)}</b><small>${esc(m.d)} · pedidos a partir de R$ ${(m.pts * CLUB.real).toLocaleString('pt-BR')}</small></div><span class="tp">${m.pts.toLocaleString('pt-BR')} pts</span></div>`).join('')}</div>
     <p class="fine">Pontos calculados sobre o valor no PIX dos itens com preço. Pontos, cashback e brindes são confirmados no fechamento do pedido; brindes sujeitos a estoque.</p>
   </div>`;
 }
