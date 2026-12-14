@@ -344,6 +344,110 @@ footer .brand b{font-size:16px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* ---------- celular ---------- */
+button,a,input,[role=option]{touch-action:manipulation}
+html:has(dialog[open]){overflow:hidden}
+.card .body h3,.card .sub{cursor:pointer}
+.qbar{display:none}
+@media (hover:none){.card:hover{border-color:var(--line);box-shadow:none}.card:hover .stage img{transform:none}.dots button:hover{transform:none}.tier:hover{transform:none}}
+@media (max-width:640px){
+  .hdr,.bar{transition:transform .35s var(--ease)}
+  html.hide-ui .hdr{transform:translateY(-100%)}
+  html.hide-ui .bar{transform:translateY(calc(-1 * var(--hdr)))}
+  .hdr .wrap{gap:8px}
+  .brand i{width:34px;height:18px}
+  .tabs a{font-size:13.5px;padding:8px 11px;min-height:36px}
+  .bagbtn{height:40px}
+  .hero{padding-top:22px}
+  h1{font-size:clamp(38px,11vw,46px);margin-top:14px}
+  .lead{font-size:15px;margin:14px 0 18px}
+  .search input{height:54px;padding-right:20px}
+  .search svg{top:17px}
+  .stats{gap:8px 22px;margin-top:18px}
+  .stats b{font-size:21px}
+  .hgrid{gap:22px}
+  .show{border-radius:28px}
+  .band{height:60px;margin-top:28px}
+  .band .track{height:48px;background-size:446px 48px;width:calc(100% + 446px);animation-name:slidem}
+  @keyframes slidem{to{transform:translateX(-446px)}}
+  .bar .wrap{gap:8px;padding-top:8px;padding-bottom:8px}
+  .qsmall{order:-1;flex:0 0 132px;min-width:0;font-size:16px;height:40px;transition:flex-basis .3s var(--ease)}
+  .qsmall:focus{flex-basis:230px}
+  .seg button{padding:6px 12px;min-height:34px}
+  .chipbtn,.selbtn{height:40px}
+  section.cat{padding-top:36px}
+  .chead{margin-bottom:14px}
+  .chead h2{font-size:34px}
+  .chead p{font-size:14px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .card{padding:6px 6px 12px;border-radius:22px}
+  .stage{border-radius:17px}
+  .stage img{padding:8%}
+  .stage .zoom{display:none}
+  .badges{left:8px;top:8px;gap:4px}
+  .badge{font-size:10px;padding:3px 8px}
+  .body{padding:10px 6px 0}
+  .card h3{font-size:15.5px;line-height:1.22}
+  .card .sub{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .card .dots{gap:8px;margin-top:10px}
+  .card .dots button{width:17px;height:17px;box-shadow:0 0 0 1.5px var(--card)}
+  .card .dots button[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ink)}
+  .card .dots button::after{inset:-6px}
+  .card .cname,.card .opts{display:none}
+  .card .price{position:relative;padding-top:12px;display:block}
+  .card .price .lbl,.card .pts{font-size:10px}
+  .card .pts{margin-left:3px}
+  .card .price strong{font-size:18.5px;margin-top:1px}
+  .card .price small{font-size:11px;line-height:1.35}
+  .card .price .na{font-size:15px}
+  .card .add{position:absolute;right:0;top:8px;width:36px;height:36px;border-radius:12px}
+  .card .add svg{width:18px;height:18px}
+  .card .price>div{padding-right:0}
+  .card .price .lbl{margin-bottom:3px}
+  .sheet::before,.drawer::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;margin-left:-20px;border-radius:9px;background:rgba(255,255,255,.35);z-index:4}
+  .sheet .close{top:16px;right:12px;width:38px;height:38px;background:rgba(18,18,18,.6)}
+  .sstage{height:32dvh;padding:22px 0 10px}
+  .sstage .note{display:none}
+  .mx th,.mx td{padding:6px 3px;font-size:12px}
+  .mx thead th{font-size:11.5px}
+  .mx thead th i{width:8px;height:8px;margin-right:3px}
+  .mx td button{padding:4px 4px}
+  .mx th:first-child,.mx td:first-child{padding-left:0}
+  .sinfo{padding:16px 18px calc(12px + env(safe-area-inset-bottom))}
+  .sinfo h3{font-size:26px}
+  .sinfo .dots button{width:30px;height:30px}
+  .sinfo .opts button{min-height:40px;padding:8px 13px}
+  .sheet .price strong{font-size:30px}
+  .buy .cta{height:52px;padding:0 18px}
+  .drawer{inset:auto 0 0 0;width:100vw;height:92dvh;border-left:0;border-top:1px solid var(--line2);border-radius:28px 28px 0 0;overflow:hidden}
+  .drawer[open]{animation:up .4s var(--ease)}
+  .dh{padding-top:24px}
+  .selmenu.as{left:8px!important;right:8px;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom));min-width:0!important;border-radius:26px;padding:10px;transform:translateY(24px);transform-origin:bottom center;box-shadow:0 0 0 100vmax rgba(0,0,0,.55),0 -10px 40px rgba(0,0,0,.4);background:var(--card)}
+  .selmenu.as.on{transform:none}
+  .selmenu.as::before{content:attr(aria-label);display:block;padding:8px 14px 10px;font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+  .selmenu.as [role=option]{padding:15px 14px;font-size:16px;border-radius:16px}
+  .qbar{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:62px;border:0;border-radius:22px;background:var(--violet);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px 0 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;text-align:left;transition:transform .4s var(--ease),opacity .3s}
+  .qbar[hidden]{display:flex;transform:translateY(120%);opacity:0;pointer-events:none}
+  .qbar .qn{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;position:relative}
+  .qbar .qn svg{width:20px;height:20px}
+  .qbar .qn b{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:99px;background:var(--pink);font-size:11px;display:grid;place-items:center;padding:0 5px}
+  .qbar .qt{flex:1;min-width:0;line-height:1.2}
+  .qbar .qt b{display:block;font-size:15px;font-weight:600}
+  .qbar .qt small{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--gold);font-weight:500}
+  .qbar .qt small svg{width:11px;height:11px}
+  .qbar .qv{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+  .qbar.bump{animation:bump .45s var(--ease)}
+  html:has(.qbar:not([hidden])) footer .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  html:has(.qbar:not([hidden])) .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+  .clubin{border-radius:28px}
+  .club h2{font-size:38px}
+  .tier{padding:14px;gap:12px;border-radius:20px}
+  .tier .ti{width:40px;height:40px}
+  .tier b{font-size:15px;line-height:1.3}
+  .tier small{font-size:12px}
+  .tier .tp{font-size:12px;padding:4px 9px}
+}
 </style>
 </head>
 <body>
@@ -416,6 +520,7 @@ footer .brand b{font-size:16px}
   <div class="dl" id="dl"></div>
   <div class="df" id="df"></div>
 </dialog>
+<button class="qbar" id="qbar" type="button" hidden aria-haspopup="dialog"></button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -583,7 +688,7 @@ cats.addEventListener('click', e => {
   if (d) { choose(it, 'co', d.dataset.co); paint(it, card); return; }
   if (o) { choose(it, 'op', o.dataset.op); paint(it, card); return; }
   if (e.target.closest('[data-add]')) { addToBag(it, e.target.closest('[data-add]')); return; }
-  if (e.target.closest('[data-open]')) openSheet(it);
+  if (e.target.closest('[data-open]') || !e.target.closest('button, a, input')) openSheet(it);
 });
 
 // revelação ao rolar
@@ -631,6 +736,7 @@ document.addEventListener('keydown', e => {
 apply();
 
 // ---------- seletor próprio ----------
+const MQ = matchMedia('(max-width: 640px)');
 function niceSelect(sel, icons = {}) {
   const wrap = document.createElement('div'); wrap.className = 'sel';
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'selbtn';
@@ -652,6 +758,8 @@ function niceSelect(sel, icons = {}) {
   const hi = i => { act = (i + n) % n; items.forEach((x, k) => x.classList.toggle('act', k === act)); menu.setAttribute('aria-activedescendant', items[act].id); };
   const isOpen = () => menu.classList.contains('on');
   const place = () => {
+    menu.classList.toggle('as', MQ.matches);
+    if (MQ.matches) { menu.style.left = menu.style.top = ''; return; }
     const r = btn.getBoundingClientRect();
     menu.style.minWidth = Math.max(r.width, 190) + 'px';
     const w = menu.offsetWidth, h = menu.offsetHeight;
@@ -764,7 +872,7 @@ function addToBag(it, btn) {
   const same = bag.find(b => b.nome === line.nome && b.op === line.op && b.co === line.co);
   if (same) same.q++; else bag.push(line);
   save(); renderBag();
-  const bb = $('#bagbtn'); bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump');
+  [$('#bagbtn'), $('#qbar')].forEach(bb => { bb.classList.remove('bump'); void bb.offsetWidth; bb.classList.add('bump'); });
   if (btn && btn.classList.contains('add')) { btn.classList.add('ok'); btn.innerHTML = ICON.check; setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = ICON.plus; }, 1200); }
   toast(`${it.nome} adicionado${v ? '' : ' (sob consulta)'}`);
 }
@@ -802,6 +910,11 @@ function clubBox(tp) {
 function renderBag() {
   const n = bag.reduce((s, b) => s + b.q, 0);
   $('#bagn').textContent = n; $('#bagn').dataset.z = n ? '1' : '0';
+  {
+    const tp0 = bag.reduce((s, b) => s + (b.pix || 0) * b.q, 0), qb = $('#qbar');
+    qb.hidden = !n;
+    if (n) qb.innerHTML = `<span class="qn">${ICON.bag}<b>${n}</b></span><span class="qt"><b>Ver orçamento</b><small>${ICON.star}${ptsOf(tp0).toLocaleString('pt-BR')} pts no Maven Club</small></span><span class="qv">${tp0 ? 'R$ ' + brl(tp0) : 'Sob consulta'}</span>`;
+  }
   const dl = $('#dl'), df = $('#df');
   if (!bag.length) {
     dl.innerHTML = '<div class="dempty"><i></i>Seu orçamento está vazio.<br>Toque no <b>+</b> de um produto para adicionar.</div>';
@@ -834,6 +947,7 @@ const msg = () => {
 };
 const drawer = $('#drawer');
 $('#bagbtn').addEventListener('click', () => { renderBag(); drawer.showModal(); });
+$('#qbar').addEventListener('click', () => { renderBag(); drawer.showModal(); });
 drawer.addEventListener('click', async e => {
   if (e.target === drawer || e.target.closest('[data-close]')) { drawer.close(); return; }
   const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
@@ -849,6 +963,41 @@ drawer.addEventListener('click', async e => {
   save(); renderBag();
 });
 renderBag();
+
+// ---------- celular: cabeçalho que se esconde e arrastar para fechar ----------
+{
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY, d = y - lastY;
+    if (Math.abs(d) < 8) return;
+    document.documentElement.classList.toggle('hide-ui', MQ.matches && d > 0 && y > 500);
+    lastY = y;
+  }, {passive: true});
+  const swipe = (dlg, ok) => {
+    let y0 = null, dy = 0, t0 = 0;
+    dlg.addEventListener('touchstart', e => {
+      if (!MQ.matches || !ok(e.target)) { y0 = null; return; }
+      y0 = e.touches[0].clientY; dy = 0; t0 = Date.now(); dlg.style.transition = 'none';
+    }, {passive: true});
+    dlg.addEventListener('touchmove', e => {
+      if (y0 == null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      dlg.style.transform = `translateY(${dy}px)`;
+    }, {passive: true});
+    dlg.addEventListener('touchend', () => {
+      if (y0 == null) return;
+      y0 = null;
+      const fast = dy > 40 && dy / (Date.now() - t0) > .6;
+      dlg.style.transition = 'transform .3s cubic-bezier(.2,.8,.2,1)';
+      if (dy > 120 || fast) {
+        dlg.style.transform = 'translateY(100%)';
+        setTimeout(() => { dlg.close(); dlg.style.transform = dlg.style.transition = ''; }, 260);
+      } else { dlg.style.transform = ''; setTimeout(() => { dlg.style.transition = ''; }, 300); }
+    });
+  };
+  swipe(sheet, t => !t.closest('.mxs, .opts, .dots'));
+  swipe(drawer, t => !!t.closest('.dh'));
+}
 
 let tt;
 function toast(t) { const el = $('#toast'), host = $('dialog[open]') || document.body; if (el.parentNode !== host) host.appendChild(el); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
