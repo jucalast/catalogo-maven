@@ -30,7 +30,7 @@ button{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- cabeçalho ---------- */
-.hdr{position:sticky;top:0;z-index:40;height:var(--hdr);background:var(--bg);border-bottom:1px solid var(--line)}
+.hdr{position:sticky;top:0;z-index:40;height:var(--hdr);background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--line)}
 .hdr .wrap{height:100%;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none;color:var(--ink)}
 .brand i{width:40px;height:21px;background:var(--ink);-webkit-mask:url(img/m.png) center/contain no-repeat;mask:url(img/m.png) center/contain no-repeat}
@@ -84,7 +84,7 @@ h1 .soft{color:var(--soft);font-weight:300}
 .band:hover .track{animation-play-state:paused}
 
 /* ---------- barra de filtros ---------- */
-.bar{position:sticky;top:var(--hdr);z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{position:sticky;top:var(--hdr);z-index:30;background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);border-bottom:1px solid var(--line)}
 .bar .wrap{display:flex;align-items:center;gap:10px;padding-top:10px;padding-bottom:10px;overflow-x:auto;scrollbar-width:none}
 .bar .wrap::-webkit-scrollbar{display:none}
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px;flex:none}
