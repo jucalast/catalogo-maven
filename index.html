@@ -81,8 +81,8 @@ h1 .soft{color:var(--soft);font-weight:300}
 
 /* ---------- faixa de M (zigue-zague da marca) ---------- */
 .band{margin-top:clamp(36px,5vw,64px);background:var(--pink2);height:76px;overflow:hidden;display:flex;align-items:center;contain:paint}
-.band .track{width:calc(100% + 576px);height:62px;background:url(img/zig.png) 0 50%/576px 62px repeat-x;animation:slide 14s linear infinite;will-change:transform}
-@keyframes slide{to{transform:translateX(-576px)}}
+.band .track{width:calc(100% + 640px);height:62px;background:url(img/zig.png) 0 50%/640px 62px repeat-x;animation:slide 14s linear infinite;will-change:transform}
+@keyframes slide{to{transform:translateX(-640px)}}
 .band:hover .track{animation-play-state:paused}
 
 /* ---------- barra de filtros ---------- */
@@ -255,8 +255,8 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .club{margin-top:clamp(56px,8vw,96px);scroll-margin-top:calc(var(--hdr) + 72px)}
 .clubin{border-radius:32px;background:var(--card);border:3px solid var(--gold);overflow:hidden}
 .cband{height:46px;background:var(--gold);overflow:hidden;contain:paint}
-.cband i{display:block;height:100%;width:calc(100% + 432px);background:#1a1300;-webkit-mask:url(img/zig.png) 0 50%/432px 34px repeat-x;mask:url(img/zig.png) 0 50%/432px 34px repeat-x;animation:cslide 22s linear infinite;will-change:transform}
-@keyframes cslide{to{transform:translateX(-432px)}}
+.cband i{display:block;height:100%;width:calc(100% + 351px);background:#1a1300;-webkit-mask:url(img/zig.png) 0 50%/351px 34px repeat-x;mask:url(img/zig.png) 0 50%/351px 34px repeat-x;animation:cslide 22s linear infinite;will-change:transform}
+@keyframes cslide{to{transform:translateX(-351px)}}
 .cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;padding:clamp(26px,4vw,52px)}
 .ceb{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
 .ceb svg{width:14px;height:14px}
@@ -388,8 +388,8 @@ html:has(dialog[open]){overflow:hidden}
   .hgrid{gap:22px}
   .show{border-radius:28px}
   .band{height:60px;margin-top:28px}
-  .band .track{height:48px;background-size:446px 48px;width:calc(100% + 446px);animation-name:slidem}
-  @keyframes slidem{to{transform:translateX(-446px)}}
+  .band .track{height:48px;background-size:496px 48px;width:calc(100% + 496px);animation-name:slidem}
+  @keyframes slidem{to{transform:translateX(-496px)}}
   .bar .wrap{gap:8px;padding-top:8px;padding-bottom:8px}
   .qsmall{order:-1;flex:0 0 132px;min-width:0;font-size:16px;height:40px;transition:flex-basis .3s var(--ease)}
   .qsmall:focus{flex-basis:230px}
