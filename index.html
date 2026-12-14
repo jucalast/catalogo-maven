@@ -387,7 +387,20 @@ footer .brand b{font-size:16px}
 button,a,input,[role=option]{touch-action:manipulation}
 html:has(dialog[open]){overflow:hidden}
 .card .body h3,.card .sub{cursor:pointer}
-.qbar{display:none}
+.qbar{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:62px;border:1px solid var(--line2);border-radius:22px;background:color-mix(in srgb,#1d1d1d 82%,transparent);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);color:var(--ink);display:flex;align-items:center;gap:12px;padding:0 16px 0 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;text-align:left;transition:transform .4s var(--ease),opacity .3s}
+.qbar[hidden]{display:flex;transform:translateY(120%);opacity:0;pointer-events:none}
+.qbar .qn{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;position:relative}
+.qbar .qn svg{width:20px;height:20px}
+.qbar .qn b{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:99px;background:var(--pink);font-size:11px;display:grid;place-items:center;padding:0 5px}
+.qbar .qt{flex:1;min-width:0;line-height:1.2}
+.qbar .qt b{display:block;font-size:15px;font-weight:600}
+.qbar .qt small{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--gold);font-weight:500;white-space:nowrap;overflow:hidden}
+.qbar .qt small svg{width:11px;height:11px}
+.qbar .qv{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.qbar.bump{animation:bump .45s var(--ease)}
+html:has(.qbar:not([hidden])) footer .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+html:has(.qbar:not([hidden])) .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+@media (min-width:641px){.qbar{left:auto;right:24px;bottom:24px;width:420px;height:66px;cursor:pointer}.qbar:hover{border-color:var(--soft)}html:has(.qbar:not([hidden])) .toast{bottom:104px}}
 @media (hover:none){.card:hover{border-color:var(--line);box-shadow:none}.card:hover .stage img{transform:none}.dots button:hover{transform:none}}
 @media (max-width:640px){
   .hdr,.bar{transition:transform .35s var(--ease)}
@@ -464,19 +477,6 @@ html:has(dialog[open]){overflow:hidden}
   .selmenu.as.on{transform:none}
   .selmenu.as::before{content:attr(aria-label);display:block;padding:8px 14px 10px;font-size:13px;font-weight:600;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
   .selmenu.as [role=option]{padding:15px 14px;font-size:16px;border-radius:16px}
-  .qbar{position:fixed;z-index:35;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:62px;border:1px solid var(--line2);border-radius:22px;background:color-mix(in srgb,#1d1d1d 82%,transparent);backdrop-filter:saturate(160%) blur(16px);-webkit-backdrop-filter:saturate(160%) blur(16px);color:var(--ink);display:flex;align-items:center;gap:12px;padding:0 16px 0 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;text-align:left;transition:transform .4s var(--ease),opacity .3s}
-  .qbar[hidden]{display:flex;transform:translateY(120%);opacity:0;pointer-events:none}
-  .qbar .qn{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;position:relative}
-  .qbar .qn svg{width:20px;height:20px}
-  .qbar .qn b{position:absolute;right:-5px;top:-5px;min-width:20px;height:20px;border-radius:99px;background:var(--pink);font-size:11px;display:grid;place-items:center;padding:0 5px}
-  .qbar .qt{flex:1;min-width:0;line-height:1.2}
-  .qbar .qt b{display:block;font-size:15px;font-weight:600}
-  .qbar .qt small{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--gold);font-weight:500;white-space:nowrap;overflow:hidden}
-  .qbar .qt small svg{width:11px;height:11px}
-  .qbar .qv{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
-  .qbar.bump{animation:bump .45s var(--ease)}
-  html:has(.qbar:not([hidden])) footer .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  html:has(.qbar:not([hidden])) .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
   .club h2{font-size:40px}
   .clubin{border-radius:26px}
   .ccard{padding:18px 16px 6px;border-radius:22px}
@@ -964,21 +964,21 @@ function clubBox(tp) {
 function flyToBag(from, src) {
   if (!from) return Promise.resolve();
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mob = MQ.matches, qb = $('#qbar');
+  const mob = true, qb = $('#qbar');
   const r = from.getBoundingClientRect();
   let tx, ty;
   if (mob) {
     const st = $('.qstack', qb);
     if (!qb.hidden && st) { const t = st.getBoundingClientRect(); tx = t.right - 20; ty = t.top + t.height / 2; }
-    else { tx = 12 + 10 + 22; ty = innerHeight - 12 - 31; }
-  } else { const t = $('#bagbtn').getBoundingClientRect(); tx = t.left + 26; ty = t.top + t.height / 2; }
-  const size = Math.min(r.width, r.height, mob ? 150 : 230);
+    else { const q = qb.getBoundingClientRect(); tx = q.left + 34; ty = innerHeight - parseFloat(getComputedStyle(qb).bottom) - q.height / 2; }
+  }
+  const size = Math.min(r.width, r.height, MQ.matches ? 150 : 230);
   const sx = r.left + r.width / 2, sy = r.top + r.height / 2;
   const wrap = document.createElement('div'); wrap.className = 'fly';
   wrap.style.left = sx - size / 2 + 'px'; wrap.style.top = sy - size / 2 + 'px'; wrap.style.width = wrap.style.height = size + 'px';
   const img = new Image(); img.src = src; img.alt = ''; wrap.appendChild(img);
   (from.closest('dialog') || document.body).appendChild(wrap);
-  const dx = tx - sx, dy = ty - sy, lift = mob ? -110 : -150, end = 34 / size;
+  const dx = tx - sx, dy = ty - sy, lift = MQ.matches ? -110 : -170, end = 34 / size;
   const D = calm ? 480 : 820;
   from.animate([{transform: 'scale(1)'}, {transform: 'scale(.94)'}, {transform: 'scale(1)'}], {duration: 380, easing: 'ease-out'});
   wrap.animate([{transform: 'translateX(0)'}, {transform: `translateX(${dx}px)`}], {duration: D, easing: 'cubic-bezier(.45,0,.55,1)', fill: 'forwards'});
