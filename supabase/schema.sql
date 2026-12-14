@@ -78,6 +78,15 @@ drop policy if exists "pontos: ler os seus" on public.pontos;
 create policy "pontos: ler os seus" on public.pontos for select to authenticated using (user_id = auth.uid());
 -- (sem política de escrita em pontos: o cliente não consegue se dar pontos)
 
+-- Permissões da API (o projeto não libera tabelas novas sozinho; as regras acima limitam cada um ao que é seu)
+grant usage on schema public to anon, authenticated;
+grant select, update on public.perfis to authenticated;
+grant select, insert, update, delete on public.carrinhos to authenticated;
+grant select, insert, update, delete on public.favoritos to authenticated;
+grant select, insert on public.orcamentos to authenticated;
+grant select on public.pontos to authenticated;
+grant select on public.saldo_pontos to authenticated;
+
 -- Cria o perfil automaticamente no primeiro login com Google
 create or replace function public.novo_cliente() returns trigger
 language plpgsql security definer set search_path = public as $$
