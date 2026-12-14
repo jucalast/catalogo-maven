@@ -164,7 +164,7 @@ section.cat{padding:clamp(40px,6vw,72px) 0 0}
 /* ---------- folha de detalhes ---------- */
 dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(0,0,0,.66)}
-.sheet{width:min(1020px,calc(100vw - 32px));height:min(700px,calc(100dvh - 48px));margin:auto;border-radius:32px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden}
+.sheet{width:min(1020px,calc(100vw - 32px));height:min(760px,calc(100dvh - 32px));margin:auto;border-radius:32px;background:var(--bg2);border:1px solid var(--line2);overflow:hidden}
 .sheet[open]{animation:pop .38s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;height:100%}
@@ -182,13 +182,13 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .cta:hover{background:var(--indigo)}
 .cta:active{transform:scale(.98)}
 .cta svg{width:20px;height:20px}
-.mx{margin-top:22px;border-top:1px solid var(--line);padding-top:16px;flex:1;min-height:0;display:flex;flex-direction:column}
+.mx{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;flex:1;min-height:0;display:flex;flex-direction:column}
 .mx:empty{display:none}
-.mx h4{margin:0 0 10px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
+.mx h4{margin:0 0 6px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--soft)}
 .mxs{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain}
 .mx table{border-collapse:separate;border-spacing:0}.mx thead th{position:sticky;top:0;z-index:3;background:var(--bg2);box-shadow:0 1px 0 var(--line)}
 .mx table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
-.mx th,.mx td{padding:8px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.mx th,.mx td{padding:5px 8px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
 .mx th:first-child,.mx td:first-child{text-align:left}
 .mx thead th{color:var(--soft);font-weight:500}
 .mx thead th i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--h);margin-right:6px;vertical-align:-1px;border:1px solid var(--line2)}
@@ -196,7 +196,11 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .mx td button:hover{background:var(--card2)}
 .mx td button.on{background:var(--ink);color:var(--bg)}
 .mx td.na{color:var(--mute)}
-.note{margin:14px 0 0;color:var(--mute);font-size:12.5px}
+.note{margin:0;color:var(--mute);font-size:12px}
+.sstage .note{position:absolute;left:20px;right:20px;bottom:16px;text-align:center}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.buy .price{margin:0;padding:0}
+.buy .cta{margin:0;flex:none;height:50px;padding:0 22px;border-radius:16px}
 
 /* ---------- orçamento ---------- */
 .drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;width:min(440px,100vw);background:var(--bg2);border-left:1px solid var(--line2);display:flex;flex-direction:column}
@@ -260,8 +264,8 @@ footer .brand b{font-size:16px}
   .search kbd{display:none}
   .search input{padding-right:20px}
 }
-.mx{min-height:150px}
-@media (max-height:640px){.sheet{height:calc(100dvh - 24px)}.sinfo{padding:18px 26px}.sinfo .badges{display:none}.sinfo h3{font-size:26px}.sinfo .dots{margin-top:8px}.sinfo .cname{margin-top:4px}.sinfo .opts{margin-top:8px}.sinfo .price{margin-top:10px}.sinfo .price strong{font-size:28px}.sinfo .price sup{font-size:14px}.sinfo .cta{margin-top:10px}.sinfo .mx{margin-top:12px;padding-top:10px;min-height:110px}.sinfo .note{display:none}}
+.mx{min-height:170px}
+@media (max-height:640px){.sheet{height:calc(100dvh - 24px)}.sinfo{padding:18px 26px}.sinfo .badges{display:none}.sinfo h3{font-size:26px}.sinfo .dots{margin-top:8px}.sinfo .cname{margin-top:4px}.sinfo .opts{margin-top:8px}.sinfo .price strong{font-size:28px}.sinfo .price sup{font-size:14px}.sinfo .buy{margin-top:10px}.sinfo .mx{margin-top:12px;padding-top:10px;min-height:110px}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -544,7 +548,7 @@ function openSheet(it) {
   cur = it;
   sheet.innerHTML = `<button class="close" type="button" data-close aria-label="Fechar">${ICON.x}</button>
   <div class="sgrid">
-    <div class="sstage" style="--c:${hexOf(it)}"><span class="glow"></span><img src="${esc(imgOf(it))}" alt=""></div>
+    <div class="sstage" style="--c:${hexOf(it)}"><span class="glow"></span><img src="${esc(imgOf(it))}" alt=""><p class="note">${it.img ? 'Foto ilustrativa do modelo. ' : ''}Valores de ${DATE}. Disponibilidade confirmada no fechamento.</p></div>
     <div class="sinfo">
       <div class="badges" style="position:static;margin-bottom:10px">${it.novo ? '<span class="badge">Novo</span>' : ''}${it.cond === 'cpo' ? '<span class="badge cpo">CPO</span>' : ''}</div>
       <h3 id="stitle">${title(it.nome)}</h3>
@@ -552,10 +556,8 @@ function openSheet(it) {
       <div class="dots" role="group" aria-label="Cor"></div>
       <p class="cname"></p>
       <div class="opts" role="group" aria-label="Opção"></div>
-      <div class="price"></div>
-      <button class="cta" type="button" data-add>${ICON.bag}Adicionar ao orçamento</button>
+      <div class="buy"><div class="price"></div><button class="cta" type="button" data-add aria-label="Adicionar ao orçamento">${ICON.bag}Adicionar</button></div>
       <div class="mx" id="mx"></div>
-      <p class="note">${it.img ? 'Foto ilustrativa do modelo; a cor escolhida vale para a caixa e a pulseira. ' : ''}Valores de ${DATE}. Disponibilidade confirmada no fechamento.</p>
     </div>
   </div>`;
   paint(it, sheet, true);
@@ -564,7 +566,7 @@ function openSheet(it) {
 function paintMatrix(it, root) {
   const mx = $('#mx', root); if (!mx) return;
   if (it.min == null) { mx.innerHTML = ''; return; }
-  const ops = it.opcoes, cols = it.cores.filter(c => ops.some(op => it.key(op, c.n)));
+  const cols = it.cores.filter(c => it.opcoes.some(op => it.key(op, c.n))), ops = it.opcoes.filter(op => cols.some(c => it.key(op, c.n)));
   mx.innerHTML = `<h4>Tabela de preços no PIX</h4><div class="mxs"><table><thead><tr><th>${ops[0] ? 'Opção' : ''}</th>${cols.map(c => `<th><i style="--h:${c.h}"></i>${esc(c.n)}</th>`).join('')}</tr></thead><tbody>${
     ops.map(op => `<tr><td>${esc(op || it.nome)}</td>${cols.map(c => { const v = it.key(op, c.n); const on = op === it.sel.op && c.n === it.sel.co;
       return v ? `<td><button type="button" class="${on ? 'on' : ''}" data-pick="${esc(op)}|${esc(c.n)}">${brl(v[0])}</button></td>` : '<td class="na">—</td>'; }).join('')}</tr>`).join('')
