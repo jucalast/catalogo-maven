@@ -14,7 +14,7 @@
   color-scheme:dark;
   --bg:#121212;--bg2:#171717;--card:#1b1b1b;--card2:#232323;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);
   --ink:#f5f5f5;--soft:#a6a6a6;--mute:#727272;
-  --navy:#1e1a66;--indigo:#3328b4;--violet:#5b4cf5;--violet2:#8b80ff;--lime:#8cf04b;--pink:#ff2263;--pink2:#ff8fb0;
+  --navy:#1e1a66;--indigo:#3328b4;--violet:#5b4cf5;--violet2:#8b80ff;--lime:#8cf04b;--gold:#ffbd59;--pink:#ff2263;--pink2:#ff8fb0;
   --r:28px;--ease:cubic-bezier(.2,.8,.2,1);
   --hdr:64px;
 }
@@ -202,6 +202,81 @@ dialog::backdrop{background:rgba(0,0,0,.66)}
 .buy .price{margin:0;padding:0}
 .buy .cta{margin:0;flex:none;height:50px;padding:0 22px;border-radius:16px}
 
+
+/* ---------- seletor ---------- */
+.sel{flex:none;position:relative}
+.selbtn{height:42px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px 0 14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink);white-space:nowrap;transition:border-color .2s,background .2s}
+.selbtn:hover{border-color:var(--line2)}
+.selbtn[aria-expanded=true]{border-color:var(--soft);background:var(--card2)}
+.selbtn .oi,.selmenu .oi{display:grid;place-items:center;color:var(--soft)}
+.selbtn .oi svg,.selmenu .oi svg{width:16px;height:16px}
+.selbtn .chev{width:14px;height:14px;color:var(--soft);transition:transform .25s var(--ease)}
+.selbtn[aria-expanded=true] .chev{transform:rotate(180deg)}
+.selmenu{position:fixed;left:0;top:0;z-index:60;padding:6px;border-radius:18px;background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line2);box-shadow:0 24px 60px -18px rgba(0,0,0,.75);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:top center;pointer-events:none;outline:none;transition:opacity .16s,transform .22s var(--ease),visibility 0s .22s}
+.selmenu.up{transform-origin:bottom center;transform:translateY(6px) scale(.97)}
+.selmenu.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .16s,transform .22s var(--ease)}
+.selmenu [role=option]{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;cursor:pointer;white-space:nowrap;user-select:none}
+.selmenu [role=option].act{background:var(--card2)}
+.selmenu [role=option] .ok{margin-left:auto;padding-left:18px;display:grid;opacity:0;color:var(--lime);transform:scale(.6);transition:opacity .2s,transform .25s var(--ease)}
+.selmenu [role=option] .ok svg{width:16px;height:16px}
+.selmenu [aria-selected=true]{font-weight:600}
+.selmenu [aria-selected=true] .oi{color:var(--ink)}
+.selmenu [aria-selected=true] .ok{opacity:1;transform:none}
+
+/* ---------- Maven Club ---------- */
+.pts{display:inline-flex;align-items:center;gap:3px;margin-left:5px;vertical-align:top;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);border-radius:6px;padding:1px 6px}
+.pts svg{width:10px;height:10px}
+.ptsl{color:var(--gold)!important}
+.ptsl b{color:var(--gold)!important}
+.tabs a.gold{color:var(--gold);display:flex;gap:6px}
+.tabs a.gold svg{width:13px;height:13px}
+.tabs a.gold.on{background:var(--gold);color:#1a1300}
+.clubbox{border-radius:20px;padding:14px 14px 12px;background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 16%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--gold) 35%,transparent);display:grid;gap:10px}
+.cbh{display:flex;align-items:center;gap:10px}
+.cbh .cbi{width:34px;height:34px;border-radius:11px;background:var(--gold);color:#1a1300;display:grid;place-items:center;flex:none}
+.cbh .cbi svg{width:18px;height:18px}
+.cbh b{display:block;font-size:14px;font-weight:600}
+.cbh small{display:block;font-size:12px;color:var(--soft)}
+.cbh strong{margin-left:auto;font-size:22px;font-weight:600;color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cbh strong small{display:inline;font-size:12px;color:var(--gold);font-weight:500;margin-left:3px}
+.cbbar{position:relative;height:8px;border-radius:99px;background:var(--card2);margin:6px 4px 4px}
+.cbbar>i{position:absolute;inset:0 auto 0 0;border-radius:inherit;background:linear-gradient(90deg,#ffa62b,var(--gold));box-shadow:0 0 14px color-mix(in srgb,var(--gold) 55%,transparent);transition:width .6s var(--ease)}
+.cbbar .ms{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--bg2);border:2px solid var(--line2);display:grid;place-items:center;color:var(--mute);transition:background .3s,border-color .3s,color .3s,transform .3s var(--ease)}
+.cbbar .ms svg{width:11px;height:11px}
+.cbbar .ms.on{background:var(--gold);border-color:var(--gold);color:#1a1300;transform:scale(1.08)}
+.cbtxt{margin:0;font-size:12.5px;color:var(--soft);line-height:1.45}
+.cbtxt b{color:var(--ink);font-weight:600}
+.cbtxt .g{color:var(--gold)}
+.club{margin-top:clamp(56px,8vw,96px);scroll-margin-top:calc(var(--hdr) + 72px)}
+.clubin{position:relative;overflow:hidden;border-radius:36px;padding:clamp(26px,4vw,52px);background:#1a1712;border:1px solid color-mix(in srgb,var(--gold) 28%,transparent);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.clubin::before{content:"";position:absolute;right:-120px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gold) 30%,transparent),transparent 65%);pointer-events:none}
+.clubin>*{position:relative}
+.ceb{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#1a1300;background:var(--gold);border-radius:999px;padding:6px 12px}
+.ceb svg{width:14px;height:14px}
+.club h2{margin:16px 0 10px;font-size:clamp(34px,5vw,58px);font-weight:500;letter-spacing:-.03em;line-height:1}
+.club h2 span{color:var(--gold)}
+.club .cl>p{margin:0;color:var(--soft);font-size:16px;max-width:44ch}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 12px;align-items:center;font-weight:500}
+.steps li b{grid-row:span 2;width:34px;height:34px;border-radius:50%;border:1px solid color-mix(in srgb,var(--gold) 50%,transparent);color:var(--gold);display:grid;place-items:center;font-size:14px}
+.steps li small{color:var(--soft);font-size:13px;font-weight:400}
+.tiers{display:grid;gap:10px}
+.tier{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .3s var(--ease),border-color .3s}
+.tier:hover{transform:translateX(4px);border-color:color-mix(in srgb,var(--gold) 40%,transparent)}
+.tier .ti{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--gold)}
+.tier .ti svg{width:22px;height:22px}
+.tier b{display:block;font-weight:600}
+.tier small{display:block;color:var(--soft);font-size:13px}
+.tier .tp{font-size:13px;font-weight:600;color:#1a1300;background:var(--gold);border-radius:999px;padding:5px 10px;white-space:nowrap}
+.tier.top{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 22%,transparent),rgba(255,255,255,.03));border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.fine{grid-column:1/-1;margin:0;color:var(--mute);font-size:12.5px}
+.confetti{position:fixed;z-index:90;pointer-events:none;left:0;top:0;width:0;height:0}
+.confetti i{position:absolute;width:8px;height:12px;border-radius:2px}
+@media (max-width:900px){.clubin{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1240px){.tabs a{padding:8px 10px;font-size:13.5px}.hdr .wrap{gap:10px}}
+@media (max-width:1120px) and (min-width:641px){.bagbtn .t{display:none}.bagbtn{padding:0 12px}}
+.toast{max-width:calc(100vw - 32px);text-align:center}
+
 /* ---------- orçamento ---------- */
 .drawer{position:fixed;inset:0 0 0 auto;margin:0;height:100dvh;width:min(440px,100vw);background:var(--bg2);border-left:1px solid var(--line2);display:flex;flex-direction:column}
 .drawer:not([open]){display:none}
@@ -325,6 +400,7 @@ footer .brand b{font-size:16px}
 
   <div class="wrap" id="cats"></div>
   <div class="wrap"><div class="empty" id="empty"><b>Nada encontrado</b>Tente outro nome ou limpe os filtros.</div></div>
+  <section class="wrap club" id="club" aria-labelledby="clubt"></section>
 </main>
 
 <footer>
@@ -357,8 +433,26 @@ const ICON = {
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>',
+  star: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg>',
+  gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12M12 8S10.5 3.5 8 4.2C6 4.8 7 8 12 8Zm0 0s1.5-4.5 4-3.8c2 .6 1 3.8-4 3.8Z"/></svg>',
+  chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
+  up: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h5M4 12h9M4 6h13M19 20V10m0 10-3-3m3 3 3-3"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h5M4 12h9M4 18h13M19 4v10m0-10-3 3m3-3 3 3"/></svg>',
   bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>'
 };
+
+// ---------- Maven Club: regras (troque aqui) ----------
+const CLUB = {
+  real: 10,        // 1 ponto a cada R$ 10 no PIX
+  valor: 0.10,     // 1 ponto = R$ 0,10 de cashback na próxima compra (1%)
+  metas: [         // brindes por pedido, em pontos
+    {pts: 300,  t: 'Película de vidro', d: 'Instalada na entrega'},
+    {pts: 700,  t: 'Película + capa', d: 'Capa de silicone ou transparente'},
+    {pts: 1200, t: 'Película, capa e carregador 20W', d: 'O kit completo para o seu Apple'}
+  ]
+};
+const ptsOf = v => Math.floor(v / CLUB.real);
 
 // ---------- modelo de dados ----------
 const ITEMS = [];
@@ -379,7 +473,7 @@ const hexOf = it => (it.cores.find(c => c.n === it.sel.co) || it.cores[0]).h;
 const priced = ITEMS.filter(i => i.min != null);
 
 // ---------- topo ----------
-$('#tabs').innerHTML = CAT.map(c => `<a href="#${c.id}">${esc(c.nome)}</a>`).join('');
+$('#tabs').innerHTML = CAT.map(c => `<a href="#${c.id}">${esc(c.nome)}</a>`).join('') + `<a href="#club" class="gold">${ICON.star}Club</a>`;
 $('#stats').innerHTML = `<span><b>${ITEMS.length}</b>modelos</span><span><b>${priced.reduce((n, i) => n + Object.keys(i.p).length, 0)}</b>opções com preço</span><span><b>10x</b>sem juros</span>`;
 
 
@@ -442,7 +536,7 @@ function paint(it, root, full) {
   }).join('');
   opts.hidden = !ops.length;
   price.innerHTML = v
-    ? `<div><span class="lbl">PIX</span><strong>${big(v[0])}</strong><small>ou <b>10x de R$ ${brl(v[1] / 10)}</b> sem juros</small></div>`
+    ? `<div><span class="lbl">PIX</span><span class="pts" title="Pontos Maven Club">${ICON.star}+${ptsOf(v[0]).toLocaleString('pt-BR')} pts</span><strong>${big(v[0])}</strong><small>ou <b>10x de R$ ${brl(v[1] / 10)}</b> sem juros</small>${full ? `<small class="ptsl">Volta <b>R$ ${brl(ptsOf(v[0]) * CLUB.valor)}</b> de cashback no Maven Club</small>` : ''}</div>`
     : `<div><span class="na">Sob consulta</span><small>${any ? 'Esta combinação não está na lista de hoje' : 'Consulte disponibilidade e valor'}</small></div>`;
   if (!full) price.insertAdjacentHTML('beforeend', `<button class="add" type="button" data-add aria-label="Adicionar ${esc(it.nome)} ao orçamento">${ICON.plus}</button>`);
   const stage = $('.stage, .sstage', root); stage.style.setProperty('--c', hexOf(it));
@@ -536,10 +630,84 @@ document.addEventListener('keydown', e => {
 });
 apply();
 
+// ---------- seletor próprio ----------
+function niceSelect(sel, icons = {}) {
+  const wrap = document.createElement('div'); wrap.className = 'sel';
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'selbtn';
+  const menu = document.createElement('div'); menu.className = 'selmenu'; menu.setAttribute('role', 'listbox'); menu.tabIndex = -1; menu.id = sel.id + '-menu';
+  const lab = sel.labels && sel.labels[0] ? sel.labels[0].textContent : '';
+  menu.setAttribute('aria-label', lab);
+  btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', menu.id);
+  const opts = [...sel.options], n = opts.length;
+  menu.innerHTML = opts.map((o, i) => `<div role="option" id="${sel.id}-o${i}" data-i="${i}"><span class="oi">${icons[o.value] || ''}</span><span>${esc(o.text)}</span><span class="ok">${ICON.check}</span></div>`).join('');
+  sel.after(wrap); wrap.append(sel, btn); document.body.append(menu);
+  sel.hidden = true; sel.tabIndex = -1;
+  const items = $$('[role=option]', menu);
+  let act = 0;
+  const sync = () => {
+    const o = opts[sel.selectedIndex];
+    btn.innerHTML = `<span class="oi">${icons[o.value] || ''}</span><span class="sr">${esc(lab)}: </span><span>${esc(o.text)}</span>${ICON.chev}`;
+    items.forEach((x, i) => x.setAttribute('aria-selected', i === sel.selectedIndex));
+  };
+  const hi = i => { act = (i + n) % n; items.forEach((x, k) => x.classList.toggle('act', k === act)); menu.setAttribute('aria-activedescendant', items[act].id); };
+  const isOpen = () => menu.classList.contains('on');
+  const place = () => {
+    const r = btn.getBoundingClientRect();
+    menu.style.minWidth = Math.max(r.width, 190) + 'px';
+    const w = menu.offsetWidth, h = menu.offsetHeight;
+    menu.style.left = Math.max(8, Math.min(r.left, innerWidth - 8 - w)) + 'px';
+    const up = r.bottom + 8 + h > innerHeight - 8 && r.top - 8 - h > 8;
+    menu.classList.toggle('up', up);
+    menu.style.top = (up ? r.top - 8 - h : r.bottom + 8) + 'px';
+  };
+  const open = () => { place(); menu.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); hi(sel.selectedIndex); menu.focus({preventScroll: true}); };
+  const close = (focus = true) => { if (!isOpen()) return; menu.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); if (focus) btn.focus({preventScroll: true}); };
+  const pick = i => { if (sel.selectedIndex !== i) { sel.selectedIndex = i; sel.dispatchEvent(new Event('change', {bubbles: true})); } sync(); close(); };
+  btn.addEventListener('click', () => isOpen() ? close() : open());
+  btn.addEventListener('keydown', e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+  menu.addEventListener('click', e => { const o = e.target.closest('[role=option]'); if (o) pick(+o.dataset.i); });
+  menu.addEventListener('pointermove', e => { const o = e.target.closest('[role=option]'); if (o && +o.dataset.i !== act) hi(+o.dataset.i); });
+  menu.addEventListener('keydown', e => {
+    const k = e.key;
+    if (k === 'ArrowDown') { e.preventDefault(); hi(act + 1); }
+    else if (k === 'ArrowUp') { e.preventDefault(); hi(act - 1); }
+    else if (k === 'Home') { e.preventDefault(); hi(0); }
+    else if (k === 'End') { e.preventDefault(); hi(n - 1); }
+    else if (k === 'Enter' || k === ' ') { e.preventDefault(); pick(act); }
+    else if (k === 'Escape') { e.preventDefault(); close(); }
+    else if (k === 'Tab') close(false);
+  });
+  document.addEventListener('pointerdown', e => { if (isOpen() && !wrap.contains(e.target) && !menu.contains(e.target)) close(false); });
+  addEventListener('scroll', () => close(false), {passive: true});
+  addEventListener('resize', () => close(false));
+  const sc = wrap.closest('.wrap'); if (sc) sc.addEventListener('scroll', () => close(false), {passive: true});
+  sync();
+}
+niceSelect($('#sort'), {dest: ICON.spark, asc: ICON.up, desc: ICON.down});
+
+// ---------- Maven Club: seção ----------
+{
+  const max = CLUB.metas[CLUB.metas.length - 1];
+  $('#club').innerHTML = `<div class="clubin">
+    <div class="cl">
+      <span class="ceb">${ICON.star}Maven Club</span>
+      <h2 id="clubt">Comprou, <span>ganhou.</span></h2>
+      <p>Cada R$ ${CLUB.real} no PIX vira 1 ponto. Os pontos voltam como cashback na sua próxima compra, e conforme o tamanho do pedido você ainda leva brinde.</p>
+      <ol class="steps">
+        <li><b>1</b>Monte seu orçamento<small>Os pontos aparecem em cada produto, em dourado</small></li>
+        <li><b>2</b>Feche pelo WhatsApp<small>Os pontos do pedido entram na sua conta Maven</small></li>
+        <li><b>3</b>Use na próxima compra<small>1 ponto = R$ ${brl(CLUB.valor)} de desconto</small></li>
+      </ol>
+    </div>
+    <div class="tiers">${CLUB.metas.map(m => `<div class="tier${m === max ? ' top' : ''}"><span class="ti">${ICON.gift}</span><div><b>${esc(m.t)}</b><small>${esc(m.d)} · pedidos a partir de R$ ${(m.pts * CLUB.real).toLocaleString('pt-BR')}</small></div><span class="tp">${m.pts.toLocaleString('pt-BR')} pts</span></div>`).join('')}</div>
+    <p class="fine">Pontos calculados sobre o valor no PIX dos itens com preço. Pontos, cashback e brindes são confirmados no fechamento do pedido; brindes sujeitos a estoque.</p>
+  </div>`;
+}
+
 // categoria ativa no menu
 const tabs = $$('#tabs a');
 const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) tabs.forEach(a => { const on = a.getAttribute('href') === '#' + en.target.id; a.classList.toggle('on', on); if (on) { const T = $('#tabs'); T.scrollTo({left: a.offsetLeft - (T.clientWidth - a.offsetWidth) / 2, behavior: 'smooth'}); } }); }), {rootMargin: '-35% 0px -60% 0px'});
-$$('[data-cat]').forEach(s => io.observe(s));
+$$('[data-cat]').forEach(s => io.observe(s)); io.observe($('#club'));
 
 // ---------- folha de detalhes ----------
 const sheet = $('#sheet');
@@ -600,19 +768,53 @@ function addToBag(it, btn) {
   if (btn && btn.classList.contains('add')) { btn.classList.add('ok'); btn.innerHTML = ICON.check; setTimeout(() => { btn.classList.remove('ok'); btn.innerHTML = ICON.plus; }, 1200); }
   toast(`${it.nome} adicionado${v ? '' : ' (sob consulta)'}`);
 }
+const clubOf = tp => {
+  const pts = ptsOf(tp), got = CLUB.metas.filter(m => pts >= m.pts), next = CLUB.metas.find(m => pts < m.pts);
+  return {pts, cash: pts * CLUB.valor, got: got[got.length - 1], lvl: got.length, next};
+};
+let clubLvl = null;
+function confetti(from) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = from ? from.getBoundingClientRect() : {left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0};
+  const box = document.createElement('div'); box.className = 'confetti';
+  box.style.left = r.left + r.width / 2 + 'px'; box.style.top = r.top + r.height / 2 + 'px';
+  const cols = ['#ffbd59', '#ffd48a', '#ff2263', '#8cf04b', '#ffffff'];
+  for (let i = 0; i < 46; i++) {
+    const p = document.createElement('i'); p.style.background = cols[i % cols.length];
+    box.appendChild(p);
+    const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 140;
+    p.animate([{transform: 'translate(0,0) rotate(0)', opacity: 1},
+      {transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 40}px) rotate(${Math.random() * 540}deg)`, opacity: 1, offset: .55},
+      {transform: `translate(${Math.cos(a) * d * 1.15}px,${Math.sin(a) * d + 120}px) rotate(${Math.random() * 900}deg)`, opacity: 0}],
+      {duration: 1100 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards'});
+  }
+  (drawer.open ? drawer : document.body).appendChild(box);
+  setTimeout(() => box.remove(), 1900);
+}
+function clubBox(tp) {
+  const c = clubOf(tp), max = CLUB.metas[CLUB.metas.length - 1].pts;
+  return `<div class="clubbox">
+    <div class="cbh"><span class="cbi">${ICON.star}</span><div><b>Maven Club</b><small>Este orçamento gera</small></div><strong>${c.pts.toLocaleString('pt-BR')}<small>pts</small></strong></div>
+    <div class="cbbar" role="progressbar" aria-label="Progresso de brindes" aria-valuemin="0" aria-valuemax="${max}" aria-valuenow="${Math.min(c.pts, max)}"><i style="width:${Math.min(c.pts / max, 1) * 100}%"></i>${CLUB.metas.map(m => `<span class="ms${c.pts >= m.pts ? ' on' : ''}" style="left:${m.pts / max * 100}%" title="${esc(m.t)}: ${m.pts} pts">${ICON.gift}</span>`).join('')}</div>
+    <p class="cbtxt">${c.got && c.next ? `Brinde liberado: <b class="g">${esc(c.got.t)}</b>. ` : ''}${c.next ? `Faltam <b>${(c.next.pts - c.pts).toLocaleString('pt-BR')} pts</b> (R$ ${brl((c.next.pts - c.pts) * CLUB.real)} em compras) para <b>${esc(c.next.t)}</b>.` : `Você liberou o brinde máximo: <b class="g">${esc(c.got.t)}</b>.`} Mais <b class="g">R$ ${brl(c.cash)}</b> de cashback para a próxima compra.</p>
+  </div>`;
+}
 function renderBag() {
   const n = bag.reduce((s, b) => s + b.q, 0);
   $('#bagn').textContent = n; $('#bagn').dataset.z = n ? '1' : '0';
   const dl = $('#dl'), df = $('#df');
   if (!bag.length) {
     dl.innerHTML = '<div class="dempty"><i></i>Seu orçamento está vazio.<br>Toque no <b>+</b> de um produto para adicionar.</div>';
-    df.innerHTML = ''; return;
+    df.innerHTML = ''; clubLvl = 0; return;
   }
   dl.innerHTML = bag.map((b, i) => `<div class="li"><img src="${esc(b.img)}" alt=""><div><b>${esc(b.nome)}</b><small>${esc([b.op, b.co].filter(Boolean).join(' · '))}</small><div class="pp">${b.pix != null ? 'R$ ' + brl(b.pix * b.q) + ' no PIX' : 'Sob consulta'}</div></div>
     <div class="qty"><button type="button" data-dec="${i}" aria-label="Diminuir">−</button><span>${b.q}</span><button type="button" data-inc="${i}" aria-label="Aumentar">+</button></div></div>`).join('');
   const tp = bag.reduce((s, b) => s + (b.pix || 0) * b.q, 0), tm = bag.reduce((s, b) => s + (b.maq || 0) * b.q, 0);
   const sc = bag.some(b => b.pix == null);
-  df.innerHTML = `<div class="tot"><span>Total no PIX</span><b>R$ ${brl(tp)}</b></div>
+  const cl = clubOf(tp);
+  if (clubLvl !== null && cl.lvl > clubLvl) { const g = cl.got; setTimeout(() => { confetti(drawer.open ? $('.clubbox') : $('#bagbtn')); toast(`Brinde liberado: ${g.t}`); }, 80); }
+  clubLvl = cl.lvl;
+  df.innerHTML = `${clubBox(tp)}<div class="tot"><span>Total no PIX</span><b>R$ ${brl(tp)}</b></div>
     <div class="tot s"><span>ou 10x sem juros</span><b>10x de R$ ${brl(tm / 10)} (R$ ${brl(tm)})</b></div>
     ${sc ? '<div class="tot s"><span>Itens sob consulta não entram no total</span></div>' : ''}
     <div class="dbtns"><button class="cta" type="button" id="copy" style="margin:0">Copiar para o WhatsApp</button><button class="ghost" type="button" id="clear">Limpar</button></div>`;
@@ -624,7 +826,10 @@ const msg = () => {
     L.push(b.pix != null ? `  PIX: R$ ${brl(b.pix * b.q)} | 10x de R$ ${brl(b.maq * b.q / 10)}` : '  Valor sob consulta');
   });
   const tp = bag.reduce((s, b) => s + (b.pix || 0) * b.q, 0), tm = bag.reduce((s, b) => s + (b.maq || 0) * b.q, 0);
-  L.push('', `*Total no PIX: R$ ${brl(tp)}*`, `ou 10x de R$ ${brl(tm / 10)} sem juros`, '', `_Valores de ${DATE}, sujeitos a disponibilidade._`);
+  const c = clubOf(tp);
+  L.push('', `*Total no PIX: R$ ${brl(tp)}*`, `ou 10x de R$ ${brl(tm / 10)} sem juros`, '', `*Maven Club:* +${c.pts.toLocaleString('pt-BR')} pontos (R$ ${brl(c.cash)} de cashback)`);
+  if (c.got) L.push(`Brinde: ${c.got.t}`);
+  L.push('', `_Valores de ${DATE}, sujeitos a disponibilidade._`);
   return L.join('\n');
 };
 const drawer = $('#drawer');
@@ -646,7 +851,7 @@ drawer.addEventListener('click', async e => {
 renderBag();
 
 let tt;
-function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
+function toast(t) { const el = $('#toast'), host = $('dialog[open]') || document.body; if (el.parentNode !== host) host.appendChild(el); el.textContent = t; el.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('on'), 2200); }
 }
 </script>
 </body>
