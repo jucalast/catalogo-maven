@@ -402,14 +402,19 @@ footer .brand b{font-size:16px}
 .fav[aria-pressed=true] svg{fill:currentColor;animation:heart .45s var(--ease)}
 @keyframes heart{40%{transform:scale(1.35)}}
 .adl{flex:1;overflow:auto;padding:0 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:16px;align-content:start;overscroll-behavior:contain}
-.aw{text-align:center;padding:18px 4px 4px}
-.aw i{display:block;width:84px;height:44px;margin:4px auto 18px;background:var(--gold);-webkit-mask:url(img/m.png) center/contain no-repeat;mask:url(img/m.png) center/contain no-repeat}
-.aw h4{margin:0 0 6px;font-size:22px;font-weight:600;letter-spacing:-.02em}
-.aw p{margin:0;color:var(--soft);font-size:14px}
-.perks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.perks li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:14px}
-.perks li b{width:32px;height:32px;flex:none;border-radius:10px;background:var(--gold);color:#1a1300;display:grid;place-items:center}
-.perks li b svg{width:17px;height:17px}
+.aw{display:grid;justify-items:center;text-align:center;gap:10px;padding:10px 4px 0}
+.ahero{position:relative;width:100%;height:170px;border-radius:24px;background:radial-gradient(60% 70% at 50% 60%,rgba(255,255,255,.07),transparent 70%),var(--card2);display:grid;place-items:center;overflow:hidden;margin-bottom:8px}
+.ahero .stk{display:flex;align-items:center}
+.ahero img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 10px 14px rgba(0,0,0,.6));transform:rotate(-8deg)}
+.ahero img+img{margin-left:-38px}
+.ahero img:nth-child(2){transform:rotate(5deg) translateY(-8px);z-index:1}
+.ahero img:nth-child(3){transform:rotate(-3deg)}
+.ahero .hrt{position:absolute;right:18px;top:16px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--pink);display:grid;place-items:center}
+.ahero .hrt svg{width:17px;height:17px;fill:currentColor}
+.ahero .pt{position:absolute;left:16px;bottom:14px;height:28px;border-radius:999px;background:var(--gold);color:#1a1300;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:5px;padding:0 11px}
+.ahero .pt svg{width:13px;height:13px}
+.aw h4{margin:0;font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.15}
+.aw p{margin:0;color:var(--soft);font-size:14px;max-width:300px}
 .gbtn{height:54px;border-radius:18px;border:0;background:#fff;color:#1f1f1f;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:12px;transition:transform .15s var(--ease)}
 .gbtn:active{transform:scale(.98)}
 .nudge{display:grid;gap:10px;text-align:center;padding-top:4px}
@@ -1292,13 +1297,9 @@ function renderAcct() {
   const el = $('#adl'), u = AUTH.user;
   $('#atitle').textContent = u ? 'Minha conta' : 'Sua conta Maven';
   if (!u) {
-    el.innerHTML = `<div class="aw"><i></i><h4>Entre e não perca nada</h4><p>Seu orçamento, favoritos e pontos ficam salvos em qualquer aparelho.</p></div>
-      <ul class="perks">
-        <li><b>${ICON.bag}</b>Orçamento salvo no celular e no computador</li>
-        <li><b>${ICON.heart}</b>Favoritos para decidir com calma</li>
-        <li><b>${ICON.star}</b>Saldo de pontos e cashback do Maven Club</li>
-        <li><b>${ICON.clock}</b>Histórico dos orçamentos enviados</li>
-      </ul>
+    const hi = [ITEMS.find(i => /17 Pro Max/.test(i.nome)), ITEMS.find(i => /AirPods Pro/.test(i.nome)), ITEMS.find(i => /Watch/.test(i.nome))].filter(Boolean).slice(0, 3);
+    el.innerHTML = `<div class="aw"><div class="ahero"><span class="stk">${hi.map(it => `<img src="${esc(imgOf(it))}" alt="">`).join('')}</span><span class="hrt">${ICON.heart}</span><span class="pt">${ICON.star}+pts no Club</span></div>
+        <h4>Guarde tudo na sua conta</h4><p>Orçamento, favoritos e pontos do Maven Club salvos no celular e no computador.</p></div>
       <button class="gbtn" type="button" data-login>${ICON.google}Continuar com Google</button>
       <p class="anote">Usamos só seu nome, e-mail e foto da conta Google. <a href="privacidade.html" style="color:inherit">Política de privacidade</a></p>`;
     return;
